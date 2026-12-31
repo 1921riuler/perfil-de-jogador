@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perfil de jogador: o mapa scout de 1966 a 2026</title>
+<meta name="description" content="Mapa scout de quase 25 mil jogadores: características, o que mudou ao longo dos anos, influência no clube, pontos fortes e a melhorar, e quem se parece com ele hoje e na história (Copa do Mundo desde 1966, Champions desde 2005/06, ligas 2020-2026).">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1210;--sf:#141d1a;--ln:#26332e;--tx:#eaf1ee;--mu:#9bada6;--ac:#43c493;--qu:#ff8f6b;--al:#f2c14e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+header{padding:44px 0 18px;border-bottom:1px solid var(--ln)}
+.tag{color:var(--ac);font-weight:600;font-size:14px;letter-spacing:.02em}
+h1{font:700 clamp(32px,5.2vw,54px)/1.05 'Barlow Condensed',sans-serif;margin:10px 0 12px;letter-spacing:.005em}
+h2{font:700 clamp(24px,3.4vw,34px)/1.1 'Barlow Condensed',sans-serif;margin:0 0 8px}
+h3{font:700 20px 'Barlow Condensed',sans-serif;margin:0 0 6px}
+.sub{color:var(--mu);max-width:780px;margin:0}
+section{padding:34px 0;border-bottom:1px solid var(--ln)}
+.lead{color:var(--mu);max-width:780px;margin:0 0 18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:26px 0 6px}
+.kpi{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:16px}
+.kpi b{display:block;font:700 38px/1 'Barlow Condensed',sans-serif;color:var(--ac)}
+.kpi span{color:var(--mu);font-size:14px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:18px}
+input{background:#0f1815;color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:11px 14px;font:inherit;width:min(520px,100%)}
+select{background:#0f1815;color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;font:inherit}
+button{background:#0f1815;color:var(--tx);border:1px solid var(--ln);border-radius:99px;padding:5px 13px;font:inherit;font-size:14px;cursor:pointer}
+button:hover,button.on{border-color:var(--ac);color:var(--ac)}
+.res{display:grid;gap:6px;margin-top:10px;max-width:620px}
+.res a{display:flex;gap:10px;align-items:baseline;background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:8px 12px;color:var(--tx);text-decoration:none;cursor:pointer}
+.res a:hover{border-color:var(--ac)}
+.res small{color:var(--mu)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.hd{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between}
+.hd h2{font-size:clamp(30px,4.5vw,46px)}
+.pill{display:inline-block;background:#0f1815;border:1px solid var(--ln);border-radius:99px;padding:2px 10px;font-size:12px;color:var(--mu);margin:2px 4px 2px 0}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+.lst{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.lst li{background:#0f1815;border:1px solid var(--ln);border-radius:10px;padding:9px 12px;font-size:14px}
+.lst b{font-weight:600}
+.up{color:var(--ac)}.dn{color:var(--qu)}
+.mu{color:var(--mu)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:6px 7px;border-bottom:1px solid var(--ln);text-align:center}
+th:first-child,td:first-child{text-align:left}th{color:var(--mu);font-weight:500;white-space:nowrap}
+th.sel,td.sel{box-shadow:inset 0 0 0 1px var(--ac)}
+.heat td.c{font-variant-numeric:tabular-nums;color:#06120d;font-weight:600;min-width:46px;cursor:pointer}
+.heat th.k{cursor:pointer}
+.scroll{overflow-x:auto}
+.nb{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.nbc{background:#0f1815;border:1px solid var(--ln);border-radius:10px;padding:11px 13px}
+.nbc.on{border-color:var(--qu)}
+.nbc .s{font:700 28px/1 'Barlow Condensed',sans-serif;color:var(--ac)}
+.nbc small{color:var(--mu);display:block}
+.nbc .b{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.leg{display:flex;gap:16px;flex-wrap:wrap;color:var(--mu);font-size:13px;margin:6px 0 0}
+.leg s{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;text-decoration:none;vertical-align:middle}
+svg text{font-family:Inter,sans-serif}
+.note{color:var(--mu);font-size:13px;margin-top:10px}
+a{color:var(--ac)}
+footer{padding:30px 0 60px;color:var(--mu);font-size:14px}
+ul.l{margin:6px 0;padding-left:18px;color:var(--mu)}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<div class="tag">@1921riuler · atualizado em <span id="data"></span></div>
+<h1>O mapa scout de qualquer jogador, de Pelé a hoje: quem ele é, o que mudou e com quem se parece</h1>
+<p class="sub">Quase 25 mil jogadores medidos jogo a jogo: ligas de 2020 a 2026, Champions League desde 2005/06 e Copa do Mundo desde 1966. Cada número é comparado só com os jogadores da mesma posição e da mesma edição, então um volante de 1970 e um de 2026 ficam na mesma régua.</p>
+<div class="kpis" id="kpis"></div>
+</div></header>
+<!--publicacao-->
+<section id="busca"><div class="w">
+<h2>Escolha um jogador</h2>
+<p class="lead">Digite o nome (sem acento funciona). Se ele jogou uma Copa, a Champions ou uma das 50 ligas medidas, ele está aqui.</p>
+<input id="q" placeholder="Ex.: Messi, Pelé, Arrascaeta, Haaland, Zidane…" autocomplete="off">
+<div class="res" id="res"></div>
+<div class="chips" id="chips"></div>
+</div></section>
+<div id="perfil"></div>
+<section id="limites"><div class="w">
+<h2>O que dá para confiar (e o que não)</h2>
+<div class="two">
+<div class="card"><h3>Testes feitos</h3><ul class="l" id="testes"></ul></div>
+<div class="card"><h3>Limites</h3><ul class="l">
+<li>Percentil é "quanto ele faz por 90 minutos em relação a quem joga na mesma posição naquela edição". Não mede qualidade total: o líder de uma liga fraca e o de uma liga forte aparecem iguais.</li>
+<li>Gols e assistências oscilam muito de um ano para o outro (estabilidade de 0,44 a 0,47, contra 0,7 a 0,8 nos demais); por isso a semelhança dá menos peso a eles e a leitura de "melhorou/piorou" exige diferença maior.</li>
+<li>Copas e Champions têm poucos jogos por jogador (270 a 900 minutos): o perfil de torneio é mais ruidoso que o de uma temporada inteira.</li>
+<li>Antes de 2020 só existem Copa e Champions; um craque que nunca jogou nelas tem poucos dados antigos aqui. Os "parecidos do passado" são sempre jogadores dessas duas competições.</li>
+<li>Influência no clube vem de minutos, nota e participação em gols; só a Série A 2026 tem a medida mais forte (saldo do time com ele em campo, controlando os colegas).</li>
+<li>Pontos "a melhorar" são relativos à posição e não são julgamento de talento: um zagueiro com poucos gols não tem ponto fraco por isso.</li>
+</ul></div>
+</div>
+<h2 style="margin-top:28px">Como foi feito</h2>
+<p class="lead">Estatísticas por jogador viram taxas por 90 minutos. Cada taxa vira percentil dentro da mesma posição e da mesma edição (liga/temporada, Champions ou Copa) entre quem jogou o mínimo (450 minutos em liga, 270 em torneio). Para achar parecidos, cada percentil vira um escore normal, é encolhido para a média conforme os minutos (m/(m+200)), pesado pela confiabilidade de cada medida (a correlação entre o desempenho na liga e na Champions no mesmo ano) e comparado por distância euclidiana, só entre jogadores da mesma posição. A "semelhança" vai de 0 a 100 e é relativa: compara com os 5 vizinhos mais próximos entre dezenas de milhares.</p>
+</div></section>
+<footer><div class="w">Fontes: Sofascore (estatísticas por jogador, tratadas e agregadas; os dados brutos não são redistribuídos). · <a href="https://1921riuler.github.io/">Outros projetos</a></div></footer>
+<script>
+const $=id=>document.getElementById(id);
+const num=(x,d=1)=>{x=+x;if(Object.is(x,-0)||Math.abs(x)<1e-9)x=0;return x.toFixed(d).replace('.',',')};
+const OUT=['gol','chute','ast','passech','drible','defesa','corte','duelo','aereo','falta','passe'],GK=['passe','aereo','corte','saves'];
+const AX={gol:'Gols',chute:'Finalizações',ast:'Assistências',passech:'Passes-chave',drible:'Dribles',defesa:'Desarmes e interceptações',corte:'Cortes',duelo:'Duelos ganhos',aereo:'Jogo aéreo',falta:'Faltas sofridas',passe:'Precisão de passe',saves:'Defesas'};
+const REL={F:['gol','chute','ast','passech','drible','passe','duelo','aereo'],M:['ast','passech','drible','passe','defesa','duelo','gol','chute'],D:['defesa','corte','duelo','aereo','passe','passech'],G:['passe','aereo','corte','saves']};
+const POSN={F:'Atacante',M:'Meio-campista',D:'Defensor',G:'Goleiro'};
+const COMP={eng:'Premier League',esp:'La Liga',ita:'Serie A',ger:'Bundesliga',fra:'Ligue 1',por:'Liga Portugal',ned:'Eredivisie',tur:'Süper Lig',bel:'Pro League',sco:'Scottish Premiership',bra:'Brasileirão A',bra2:'Brasileirão B',arg:'Liga Argentina',mls:'MLS',eng2:'Championship',esp2:'La Liga 2',ger2:'2. Bundesliga',ita2:'Serie B',ned2:'Eerste Divisie',mex:'Liga MX',mxa:'Liga MX',mxc:'Liga MX',jpn:'J1 League',kor:'K League',chn:'Superliga chinesa',ksa:'Saudi Pro League',col:'Liga Colombiana',chi:'Liga Chilena',uru:'Liga Uruguaia',par:'Liga Paraguaia',equ:'Liga Equatoriana',per:'Liga Peruana',ven:'Liga Venezuelana',ucl:'Champions League',wc:'Copa do Mundo',sui:'Superliga Suíça',aut:'Bundesliga Austríaca',den:'Superliga Dinamarquesa',nor:'Eliteserien',swe:'Allsvenskan',gre:'Superliga Grega',rus:'Liga Russa',cro:'Liga Croata',srb:'Liga Sérvia',pol:'Ekstraklasa',cze:'Liga Tcheca',rou:'Liga Romena',hun:'Liga Húngara',egy:'Liga Egípcia',mar:'Botola',rsa:'Liga Sul-Africana',aus:'A-League',can:'Liga Canadense'};
+const cn=c=>COMP[c]||String(c).toUpperCase();
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const unpack=(s,n)=>{const o=[];for(let i=0;i<n;i++){const t=s.substr(i*2,2);o.push(t==='--'?null:+t)}return o};
+const isT=c=>c==='ucl'||c==='wc';
+const col=p=>{if(p==null)return'#26332e';const t=p/100;const a=[255,143,107],m=[216,200,120],b=[67,196,147];let c;if(t<.5){const u=t/.5;c=a.map((x,i)=>x+(m[i]-x)*u)}else{const u=(t-.5)/.5;c=m.map((x,i)=>x+(b[i]-x)*u)}return`rgb(${c.map(Math.round)})`};
+let IDX=[],RES=null,CACHE={},CUR=null,SEL=0,CMP=null;
+Promise.all([fetch('indice.json').then(r=>r.json()),fetch('resumo.json').then(r=>r.json())]).then(([ix,R])=>{
+ IDX=ix;RES=R;$('data').textContent=R.gerado.split('-').reverse().join('/');
+ $('kpis').innerHTML=[[R.perfis.toLocaleString('pt-BR'),'jogadores com perfil completo'],[(R.linhas_liga+R.linhas_torneio).toLocaleString('pt-BR'),'jogador × edição medidos (ligas, Champions, Copa)'],['1966–2026','Copa desde 1966, Champions desde 2005/06, ligas 2020–26'],[Math.round(R.sim.autorreconhece*100)+'% × '+num(R.sim.acaso*100,2).replace(',00','')+'%','de acerto do motor de semelhança em achar o mesmo jogador em outra temporada, contra o acaso']].map(([a,b])=>`<div class="kpi"><b>${a}</b><span>${b}</span></div>`).join('');
+ const c=R.consistencia.corr;
+ $('testes').innerHTML=`<li>Motor de semelhança: dado o jogador numa temporada, ele mesmo em outra temporada aparece entre os 10 mais parecidos em ${Math.round(R.sim.autorreconhece*100)}% dos casos (acaso: ${num(R.sim.acaso*100,2)}%), em ${R.sim.n.toLocaleString('pt-BR')} testes.</li><li>Consistência entre fontes: o mesmo jogador, no mesmo ano, na liga e na Champions (${R.consistencia.n.toLocaleString('pt-BR')} casos): correlação de ${num(c.drible,2)} em dribles, ${num(c.aereo,2)} no jogo aéreo e ${num(c.passe,2)} na precisão de passe, mas só ${num(c.gol,2)} em gols e ${num(c.ast,2)} em assistências.</li><li>Na Copa de 2022 o padrão se repete (${R.consistencia_copa.n} jogadores): ${num(R.consistencia_copa.corr.drible,2)} em dribles, ${num(R.consistencia_copa.corr.aereo,2)} no jogo aéreo.</li><li>Estabilidade de um ano para o seguinte: ${num(R.estabilidade.aereo,2)} no jogo aéreo, ${num(R.estabilidade.drible,2)} em dribles, ${num(R.estabilidade.gol,2)} em gols.</li>`;
+ const feat=['Pelé','Lionel Messi','Diego Maradona','Zinedine Zidane','Johan Cruyff','Franz Beckenbauer','Cristiano Ronaldo','Luka Modrić','Erling Haaland','Giorgian de Arrascaeta','Gabriel Barbosa','Manuel Neuer','Paolo Maldini','Kaká','Ronaldinho'];
+ const ch=feat.map(n=>IDX.find(x=>x[1]===n)).filter(Boolean);
+ $('chips').innerHTML=ch.map(x=>`<button data-id="${x[0]}">${x[1]}</button>`).join('');
+ $('chips').onclick=e=>{const b=e.target.closest('button');if(b)abre(+b.dataset.id)};
+ $('q').oninput=busca;
+ if(location.hash.length>1)abre(+location.hash.slice(1));
+});
+function busca(){const t=norm($('q').value.trim());if(t.length<2){$('res').innerHTML='';return}
+ const r=[];for(const x of IDX){if(norm(x[1]).includes(t)){r.push(x);if(r.length>=40)break}}
+ r.sort((a,b)=>(norm(a[1]).startsWith(t)?0:1)-(norm(b[1]).startsWith(t)?0:1)||b[4]-a[4]);
+ $('res').innerHTML=r.slice(0,10).map(x=>`<a data-id="${x[0]}"><b>${x[1]}</b><small>${POSN[x[3]]} · ${x[2]} · ${cn(x[5])} ${x[4]}</small></a>`).join('')||'<small class="mu">Nenhum jogador com esse nome.</small>';
+ $('res').onclick=e=>{const a=e.target.closest('a');if(a)abre(+a.dataset.id)}}
+async function abre(id){const x=IDX.find(z=>z[0]===id);if(!x)return;
+ if(!CACHE[x[6]])CACHE[x[6]]=await fetch(`p/${x[6]}.json`).then(r=>r.json());
+ const p=CACHE[x[6]][String(id)];if(!p)return;
+ CUR={id,p};CMP=null;const fl=p.pos==='G'?GK:OUT;
+ const lg=p.s.map((s,i)=>[s,i]).filter(([s])=>!isT(s[1])&&s[3]>=900);
+ SEL=lg.length?lg[lg.length-1][1]:p.s.length-1;
+ location.hash=id;render();$('perfil').scrollIntoView({behavior:'smooth'})}
+function radar(p,fl,vals,cmp,cmpLbl){const W=520,H=440,cx=W/2,cy=H/2+4,R=150,n=fl.length;
+ const pt=(i,v)=>{const a=-Math.PI/2+2*Math.PI*i/n,r=R*(v==null?0:v)/100;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]};
+ let g='';for(const k of[25,50,75,100]){g+=`<polygon points="${fl.map((_,i)=>pt(i,k).join(',')).join(' ')}" fill="none" stroke="#26332e" stroke-width="1"/>`}
+ fl.forEach((f,i)=>{const[a,b]=pt(i,100),[lx,ly]=[cx+(R+30)*Math.cos(-Math.PI/2+2*Math.PI*i/n),cy+(R+22)*Math.sin(-Math.PI/2+2*Math.PI*i/n)];g+=`<line x1="${cx}" y1="${cy}" x2="${a}" y2="${b}" stroke="#26332e"/><text x="${lx}" y="${ly}" fill="#9bada6" font-size="12" text-anchor="${Math.abs(lx-cx)<8?'middle':lx>cx?'start':'end'}" dominant-baseline="middle">${AX[f].replace('Desarmes e interceptações','Desarmes + intercept.')}</text>`});
+ const poly=(v,c,fa)=>`<polygon points="${v.map((x,i)=>pt(i,x).join(',')).join(' ')}" fill="${c}" fill-opacity="${fa}" stroke="${c}" stroke-width="2.2"/>`;
+ let s=g;if(cmp)s+=poly(cmp,'#ff8f6b',.14);s+=poly(vals,'#43c493',.22);
+ fl.forEach((f,i)=>{if(vals[i]!=null){const[a,b]=pt(i,vals[i]);s+=`<circle cx="${a}" cy="${b}" r="3.6" fill="#43c493" stroke="#141d1a" stroke-width="1.5"><title>${AX[f]}: percentil ${vals[i]}</title></circle>`}});
+ return`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">${s}</svg>`}
+function render(){const{id,p}=CUR;const fl=p.pos==='G'?GK:OUT,S=p.s[SEL];const v=unpack(S[5],fl.length);
+ let cmpV=null,cmpL='';if(CMP){cmpV=unpack(CMP[7],fl.length);cmpL=`${CMP[1]} (${cn(CMP[3])} ${CMP[4]})`}
+ const idade=p.id?` · ${Math.floor(p.id)} anos`:'';
+ const valor=p.valor?` · valor € ${p.valor>=1e6?num(p.valor/1e6,1)+' mi':Math.round(p.valor/1e3)+' mil'}`:'';
+ const lgs=p.s.filter(s=>!isT(s[1])&&s[3]>=900);const lastLg=lgs.length?lgs[lgs.length-1]:p.s[p.s.length-1];
+ // fortes / a melhorar
+ const rel=REL[p.pos];const arr=fl.map((f,i)=>[f,v[i]]).filter(x=>x[1]!=null);
+ const fortes=[...arr].sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>=65).slice(0,3);
+ const fracos=arr.filter(x=>rel.includes(x[0])).sort((a,b)=>a[1]-b[1]).filter(x=>x[1]<=40).slice(0,3);
+ // mudancas
+ const base=p.s.map((s,i)=>[s,i]).filter(([s])=>!isT(s[1])&&s[3]>=600);let ev=base,evLbl='ligas';
+ if(base.length<2){ev=p.s.map((s,i)=>[s,i]).filter(([s])=>s[1]==='ucl'&&s[3]>=300);evLbl='Champions';if(ev.length<2){ev=p.s.map((s,i)=>[s,i]).filter(([s])=>s[1]==='wc'&&s[3]>=270);evLbl='Copas'}}
+ let mud='';if(ev.length>=2){const rec=ev[ev.length-1][0],ant=ev.slice(0,-1);const vr=unpack(rec[5],fl.length);
+  const va=fl.map((f,i)=>{let a=0,w=0;ant.forEach(([s])=>{const u=unpack(s[5],fl.length)[i];if(u!=null){a+=u*s[3];w+=s[3]}});return w?a/w:null});
+  const dl=fl.map((f,i)=>[f,vr[i],va[i]]).filter(x=>x[1]!=null&&x[2]!=null).map(x=>[x[0],x[1],Math.round(x[2]),x[1]-x[2]]);
+  const lim=f=>(f==='gol'||f==='ast')?18:10;
+  const up=dl.filter(x=>x[3]>=lim(x[0])).sort((a,b)=>b[3]-a[3]).slice(0,4),dn=dl.filter(x=>x[3]<=-lim(x[0])).sort((a,b)=>a[3]-b[3]).slice(0,4);
+  const li=(x,c)=>`<li><b>${AX[x[0]]}</b>: percentil ${x[2]} → <b class="${c}">${x[1]}</b> (${x[3]>0?'+':''}${Math.round(x[3])})</li>`;
+  mud=`<div class="two" style="margin-top:16px"><div><h3 class="up">Evoluiu</h3><ul class="lst">${up.map(x=>li(x,'up')).join('')||'<li class="mu">Nada que passe do ruído.</li>'}</ul></div><div><h3 class="dn">Piorou</h3><ul class="lst">${dn.map(x=>li(x,'dn')).join('')||'<li class="mu">Nada que passe do ruído.</li>'}</ul></div></div><div class="note">Compara a última edição (${rec[0]}, ${cn(rec[1])}) com a média ponderada pelos minutos das anteriores (${ant.map(a=>a[0][0]).join(', ')}) entre ${evLbl}. Só entra variação acima do ruído (±10 pontos; ±18 em gols e assistências).</div>`}
+ else mud='<p class="mu">Poucas edições comparáveis para medir mudança.</p>';
+ // heat
+ const yrs=p.s.map((s,i)=>`<th class="k ${i===SEL?'sel':''}" data-i="${i}" title="${s[2]} · ${cn(s[1])}">${s[0]}<br><small class="mu">${isT(s[1])?(s[1]==='wc'?'Copa':'UCL'):cn(s[1]).split(' ')[0]}</small></th>`).join('');
+ const heat=fl.map((f,j)=>`<tr><td>${AX[f]}</td>${p.s.map((s,i)=>{const u=unpack(s[5],fl.length)[j];return`<td class="c ${i===SEL?'sel':''}" data-i="${i}" style="background:${col(u)}">${u==null?'–':u}</td>`}).join('')}</tr>`).join('');
+ const rt=`<tr><td>Nota média</td>${p.s.map((s,i)=>`<td class="${i===SEL?'sel':''}">${s[4]?num(s[4],2):'–'}</td>`).join('')}</tr><tr><td>Minutos</td>${p.s.map((s,i)=>`<td class="${i===SEL?'sel':''}">${s[3]}</td>`).join('')}</tr>`;
+ // influencia
+ const inf=p.s.filter(s=>s[6]!=null);let infH='';
+ if(inf.length){infH=`<div class="scroll"><table><tr><th>Temporada</th><th>Clube</th><th>% dos minutos do time</th><th>Nota vs. média do time</th><th>% dos gols do time (gols+assist.)</th></tr>${inf.map(s=>`<tr><td>${s[0]} · ${cn(s[1])}</td><td>${s[2]}</td><td>${s[6]}%</td><td class="${s[7]>0.05?'up':s[7]<-0.05?'dn':''}">${s[7]==null?'–':(s[7]>0?'+':'')+num(s[7],2)}</td><td>${s[8]==null?'–':s[8]+'%'}</td></tr>`).join('')}</table></div>`}
+ else infH='<p class="mu">Sem temporada de liga com minutos suficientes para medir a influência.</p>';
+ let oo='';if(p.oo){const o=p.oo;const q=o.dp;oo=`<div class="card" style="margin-top:14px"><h3>Série A 2026: com ele e sem ele</h3><p style="margin:4px 0">Em ${o.min} minutos, o time fez <b class="${q>0?'up':'dn'}">${q>0?'+':''}${num(q,2)} ponto por jogo</b> com ele em campo na comparação com o time sem ele (erro de ±${num(o.se,2)}). Controlando os colegas que jogaram junto, o saldo de xG por jogo é de <b class="${o.rx>0?'up':'dn'}">${o.rx>0?'+':''}${num(o.rx,2)}</b> e o saldo de gols, <b class="${o.rg>0?'up':'dn'}">${o.rg>0?'+':''}${num(o.rg,2)}</b>.</p><div class="note">Diferença bruta com erro grande; o ajuste por colegas reduz o efeito de jogar num time forte.</div></div>`}
+ // vizinhos
+ const nbc=(arr,tp)=>arr.map(x=>`<div class="nbc ${CMP&&CMP[0]===x[0]&&CMP[4]===x[4]?'on':''}"><div class="s">${x[5]}</div><b>${x[1]}</b><small>${x[2]} · ${cn(x[3])} ${x[4]} · ${x[6]} min</small><div class="b"><button data-nb="${tp}|${x[0]}|${x[4]}">comparar no mapa</button>${IDX.some(z=>z[0]===x[0])?`<button data-open="${x[0]}">abrir perfil</button>`:''}</div></div>`).join('')||'<p class="mu">Sem parecidos com minutos suficientes.</p>';
+ let dif='';if(CMP){const cv=cmpV;const d=fl.map((f,i)=>[f,v[i],cv[i]]).filter(x=>x[1]!=null&&x[2]!=null).map(x=>[x[0],x[1]-x[2]]).sort((a,b)=>b[1]-a[1]);
+  const mais=d.filter(x=>x[1]>=15).slice(0,3),menos=d.filter(x=>x[1]<=-15).slice(-3).reverse();
+  dif=`<div class="card" style="margin-top:14px"><h3>${p.n} × ${cmpL}</h3><p style="margin:4px 0">${mais.length?`${p.n.split(' ').slice(-1)} é melhor em ${mais.map(x=>`<b class="up">${AX[x[0]].toLowerCase()}</b> (${x[1]>0?'+':''}${x[1]})`).join(', ')}. `:''}${menos.length?`${CMP[1].split(' ').slice(-1)} é melhor em ${menos.map(x=>`<b class="dn">${AX[x[0]].toLowerCase()}</b> (${x[1]})`).join(', ')}. `:''}${!mais.length&&!menos.length?'Perfis quase idênticos: nenhuma diferença passa de 15 pontos de percentil.':''}</p><div class="note">Cada um comparado com os pares da própria edição e posição; a diferença está em pontos de percentil.</div></div>`}
+ const fortesH=fortes.map(x=>`<li><b>${AX[x[0]]}</b>: percentil <b class="up">${x[1]}</b> (faz mais que ${x[1]}% dos ${POSN[p.pos].toLowerCase()}s)</li>`).join('')||'<li class="mu">Nenhum ponto acima do percentil 65 nesta edição.</li>';
+ const fracosH=fracos.map(x=>`<li><b>${AX[x[0]]}</b>: percentil <b class="dn">${x[1]}</b></li>`).join('')||'<li class="mu">Nenhum ponto abaixo do percentil 40 nas medidas da posição.</li>';
+ $('perfil').innerHTML=`<section><div class="w"><div class="hd"><div><div class="tag">${POSN[p.pos]}${p.pd?' · '+p.pd.join('/'):''}</div><h2>${p.n}</h2><div>${[lastLg[2],p.pais,p.pe?'pé '+(p.pe==='Right'?'direito':p.pe==='Left'?'esquerdo':'ambos'):'',p.alt?p.alt+' cm':''].filter(Boolean).map(t=>`<span class="pill">${t}</span>`).join('')}<span class="mu">${(idade+valor).slice(3)}</span></div></div><div class="mu" style="font-size:14px">${p.s.length} edições medidas · ${p.s[0][0]}–${p.s[p.s.length-1][0]}</div></div></div></section>
+<section><div class="w"><h2>O mapa</h2><p class="lead">Cada ponta é o percentil dele entre os ${POSN[p.pos].toLowerCase()}s da mesma edição (100 = o mais alto). Escolha a edição na tabela da seção seguinte.</p>
+<div class="two"><div class="card">${radar(p,fl,v,cmpV,cmpL)}<div class="leg"><span><s style="background:#43c493"></s>${p.n} · ${S[0]} · ${cn(S[1])} · ${S[2]}</span>${CMP?`<span><s style="background:#ff8f6b"></s>${cmpL}</span>`:''}</div></div>
+<div><h3 class="up">Pontos fortes</h3><ul class="lst">${fortesH}</ul><h3 class="dn" style="margin-top:16px">Pontos a melhorar</h3><ul class="lst">${fracosH}</ul><div class="note">Nesta edição: ${S[0]} · ${cn(S[1])} · ${S[3]} min${S[4]?' · nota '+num(S[4],2):''}. A lista de "a melhorar" só considera o que a posição pede.</div></div></div>${dif}</div></section>
+<section><div class="w"><h2>O que mudou ao longo do tempo</h2><p class="lead">Percentil por edição (verde = alto, laranja = baixo). Clique numa coluna para ver o mapa daquela edição.</p><div class="card scroll"><table class="heat"><tr><th></th>${yrs}</tr>${heat}${rt}</table></div>${mud}</div></section>
+<section><div class="w"><h2>Influência no clube</h2><p class="lead">Quanto o time depende dele: tempo em campo, nota acima ou abaixo da média do elenco e participação nos gols.</p><div class="card">${infH}</div>${oo}<div class="note">Participação em gols = (gols + assistências) ÷ gols do time. Minutos do time = soma dos minutos de todos os jogadores ÷ 11.</div></div></section>
+<section><div class="w"><h2>Quem se parece com ele</h2><p class="lead">Parecidos pelo perfil na edição mais recente dele (${lastLg[0]}, ${cn(lastLg[1])}). Os "de hoje" vêm de 2022 a 2026 (ligas, Champions e Copa); os "do passado" vêm de Copas e Champions até 2014, medidos contra os pares da época.</p>
+<h3>Hoje</h3><div class="nb" id="nbh">${nbc(p.h,'h')}</div><h3 style="margin-top:20px">Do passado</h3><div class="nb" id="nbp">${nbc(p.pa,'p')}</div>
+<div class="note">Semelhança 100 = perfil idêntico; é relativa à base inteira e serve para ordenar, não como probabilidade.</div></div></section>`;
+ $('perfil').onclick=e=>{const k=e.target.closest('[data-i]');if(k){SEL=+k.dataset.i;render();return}
+  const nb=e.target.closest('[data-nb]');if(nb){const[t,pid,an]=nb.dataset.nb.split('|');CMP=(t==='h'?CUR.p.h:CUR.p.pa).find(x=>x[0]==pid&&x[4]==an);render();document.getElementById('perfil').querySelector('.card').scrollIntoView({behavior:'smooth',block:'center'});return}
+  const o=e.target.closest('[data-open]');if(o)abre(+o.dataset.open)}}
+</script>
+<script data-goatcounter="https://1921riuler.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
