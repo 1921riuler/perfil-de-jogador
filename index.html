@@ -76,6 +76,24 @@ ul.l{margin:6px 0;padding-left:18px;color:var(--mu)}
 .cmpb i v{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--mu);border-radius:2px}
 .cmpb em{font-style:normal;text-align:right}
 .tg{display:inline-block;background:#12301f;border:1px solid #1e5a3d;color:var(--ac);border-radius:8px;padding:3px 10px;font-size:13px;margin:2px 4px 2px 0}
+.hero{background:linear-gradient(135deg,#10231b 0%,#0b1210 70%)}
+.hc{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.hi{flex:1;min-width:240px}
+.hi h2{font-size:clamp(34px,5.5vw,58px);margin:4px 0 6px}
+.ring{text-align:center;flex:none}
+.ring svg{display:block}
+.ring span{font-size:12px;color:var(--mu)}
+.sum{font-size:18px;line-height:1.5;max-width:820px;margin:18px 0 0}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:20px}
+.sk div{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px 10px;text-align:center}
+.sk b{display:block;font:700 44px/1 'Barlow Condensed',sans-serif}
+.sk span{font-size:13px;color:var(--mu);display:block;margin-top:4px}
+.sk small{font-size:11px;color:var(--mu)}
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--ac);font-weight:600;font-size:14px;padding:8px 14px;border:1px solid var(--ln);border-radius:99px;display:inline-block;background:#0f1815;list-style:none}
+summary::-webkit-details-marker{display:none}
+details[open] summary{margin-bottom:12px}
+.kpi b{font-size:44px}
 @media(max-width:760px){.two{grid-template-columns:1fr}}
 </style>
 </head>
@@ -143,7 +161,7 @@ ul.l{margin:6px 0;padding-left:18px;color:var(--mu)}
 <div class="chips" id="chips"></div>
 </div></section>
 <div id="perfil"></div>
-<section id="limites"><div class="w">
+<section id="limites"><div class="w"><details><summary>Metodologia, testes e limites (para quem quer os detalhes)</summary>
 <h2>O que dá para confiar (e o que não)</h2>
 <div class="two">
 <div class="card"><h3>Testes feitos</h3><ul class="l" id="testes"></ul></div>
@@ -158,7 +176,7 @@ ul.l{margin:6px 0;padding-left:18px;color:var(--mu)}
 </div>
 <h2 style="margin-top:28px">Como foi feito</h2>
 <p class="lead">Estatísticas por jogador viram taxas por 90 minutos. Cada taxa vira percentil dentro da mesma posição e da mesma edição (liga/temporada, Champions ou Copa) entre quem jogou o mínimo (450 minutos em liga, 270 em torneio). Para achar parecidos, cada percentil vira um escore normal, é encolhido para a média conforme os minutos (m/(m+200)), pesado pela confiabilidade de cada medida (a correlação entre o desempenho na liga e na Champions no mesmo ano) e comparado por distância euclidiana, só entre jogadores da mesma posição. A "semelhança" vai de 0 a 100 e é relativa: compara com os 5 vizinhos mais próximos entre dezenas de milhares.</p>
-</div></section>
+</details></div></section>
 <footer><div class="w">Fontes: Sofascore (estatísticas por jogador, tratadas e agregadas; os dados brutos não são redistribuídos). · <a href="https://1921riuler.github.io/">Outros projetos</a></div></footer>
 <script>
 const $=id=>document.getElementById(id);
@@ -180,7 +198,7 @@ const ZN={C:'Campeão',T:'Vaga grande (Champions/Libertadores)',V:'Vaga continen
 let IDX=[],RES=null,CACHE={},CUR=null,SEL=0,CMP=null;
 Promise.all([fetch('indice.json').then(r=>r.json()),fetch('resumo.json').then(r=>r.json())]).then(([ix,R])=>{
  IDX=ix;RES=R;$('data').textContent=R.gerado.split('-').reverse().join('/');
- $('kpis').innerHTML=[[R.perfis.toLocaleString('pt-BR'),'jogadores com perfil completo'],[(R.linhas_liga+R.linhas_torneio).toLocaleString('pt-BR'),'jogador × edição medidos (ligas, Champions, Copa)'],['1966–2026','Copa desde 1966, Champions desde 2005/06, ligas 2020–26'],[Math.round(R.sim.autorreconhece*100)+'% × '+num(R.sim.acaso*100,2).replace(',00','')+'%','de acerto do motor de semelhança em achar o mesmo jogador em outra temporada, contra o acaso']].map(([a,b])=>`<div class="kpi"><b>${a}</b><span>${b}</span></div>`).join('');
+ $('kpis').innerHTML=[[R.perfis.toLocaleString('pt-BR'),'jogadores para explorar'],[(R.linhas_liga+R.linhas_torneio).toLocaleString('pt-BR'),'temporadas de jogadores analisadas'],['1966–2026','de história: Copas, Champions e ligas']].map(([a,b])=>`<div class="kpi"><b>${a}</b><span>${b}</span></div>`).join('');
  const c=R.consistencia.corr;
  $('testes').innerHTML=`<li>Motor de semelhança: dado o jogador numa temporada, ele mesmo em outra temporada aparece entre os 10 mais parecidos em ${Math.round(R.sim.autorreconhece*100)}% dos casos (acaso: ${num(R.sim.acaso*100,2)}%), em ${R.sim.n.toLocaleString('pt-BR')} testes.</li><li>Consistência entre fontes: o mesmo jogador, no mesmo ano, na liga e na Champions (${R.consistencia.n.toLocaleString('pt-BR')} casos): correlação de ${num(c.drible,2)} em dribles, ${num(c.aereo,2)} no jogo aéreo e ${num(c.passe,2)} na precisão de passe, mas só ${num(c.gol,2)} em gols e ${num(c.ast,2)} em assistências.</li><li>Na Copa de 2022 o padrão se repete (${R.consistencia_copa.n} jogadores): ${num(R.consistencia_copa.corr.drible,2)} em dribles, ${num(R.consistencia_copa.corr.aereo,2)} no jogo aéreo.</li><li>Estabilidade de um ano para o seguinte: ${num(R.estabilidade.aereo,2)} no jogo aéreo, ${num(R.estabilidade.drible,2)} em dribles, ${num(R.estabilidade.gol,2)} em gols.</li>`;
  const feat=['Pelé','Lionel Messi','Diego Maradona','Zinedine Zidane','Johan Cruyff','Franz Beckenbauer','Cristiano Ronaldo','Luka Modrić','Erling Haaland','Giorgian de Arrascaeta','Gabriel Barbosa','Manuel Neuer','Paolo Maldini','Kaká','Ronaldinho'];
@@ -263,15 +281,23 @@ ${trT?`<h3 style="margin-top:22px">Trajetória: o que mudou e o clube em volta</
  let camp='';{const A=RES.campeao&&RES.campeao[p.pos];if(A){const rows=fl.map((f,i)=>[f,v[i],A.f[f]]).filter(x=>x[1]!=null&&x[2]);
   const d=rows.map(x=>[x[0],x[1]-x[2][0]]);const ac=[...d].sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>=12).slice(0,3),ab=[...d].sort((a,b)=>a[1]-b[1]).filter(x=>x[1]<=-12).slice(0,3);
   camp=`<section><div class="w"><h2>O que os campeões têm (e ele)</h2><p class="lead">Média dos ${POSN[p.pos].toLowerCase()}s titulares (1.500+ min) dos times que foram campeões de liga entre 2021 e 2026 (${A.n} casos) contra os demais (${A.n0.toLocaleString('pt-BR')}). A barra verde é o percentil dele em ${p.s[SEL][0]}; o traço amarelo, a média dos campeões; o cinza, a dos demais.</p>
-<div class="card">${rows.map(([f,val,m])=>`<div class="cmpb"><span>${AX[f]}</span><i><s style="width:${val}%"></s><u style="left:${m[0]}%"></u><v style="left:${m[1]}%"></v></i><em class="${val-m[0]>=12?'up':val-m[0]<=-12?'dn':'mu'}">${val-m[0]>0?'+':''}${Math.round(val-m[0])}</em></div>`).join('')}
-<div class="note">A coluna da direita mostra a diferença para a média dos campeões (em pontos de percentil). ${ac.length?'Acima do típico de campeão: <b class="up">'+ac.map(x=>AX[x[0]].toLowerCase()).join(', ')+'</b>. ':''}${ab.length?'Abaixo: <b class="dn">'+ab.map(x=>AX[x[0]].toLowerCase()).join(', ')+'</b>. ':''}Correlação não é causa: campeões jogam mais com a bola e fazem mais gols, e isso aparece nos percentis de quem joga lá.</div></div></div></section>`}}
- $('perfil').innerHTML=`<section><div class="w"><div class="hd"><div class="id">${fotoH(id,p.n,104)}<div><div class="tag">${POSN[p.pos]}${p.pd?' · '+p.pd.join('/'):''}</div><h2>${p.n}</h2><div>${[lastLg[2],p.pais,p.pe?'pé '+(p.pe==='Right'?'direito':p.pe==='Left'?'esquerdo':'ambos'):'',p.alt?p.alt+' cm':''].filter(Boolean).map(t=>`<span class="pill">${t}</span>`).join('')}<span class="mu">${(idade+valor).slice(3)}</span></div></div></div><div class="mu" style="font-size:14px">${p.s.length} edições medidas · ${p.s[0][0]}–${p.s[p.s.length-1][0]}</div></div></div></section>
+<details open><summary>Ver comparação detalhada</summary><div class="card">${rows.map(([f,val,m])=>`<div class="cmpb"><span>${AX[f]}</span><i><s style="width:${val}%"></s><u style="left:${m[0]}%"></u><v style="left:${m[1]}%"></v></i><em class="${val-m[0]>=12?'up':val-m[0]<=-12?'dn':'mu'}">${val-m[0]>0?'+':''}${Math.round(val-m[0])}</em></div>`).join('')}
+<div class="note">A coluna da direita mostra a diferença para a média dos campeões (em pontos de percentil). ${ac.length?'Acima do típico de campeão: <b class="up">'+ac.map(x=>AX[x[0]].toLowerCase()).join(', ')+'</b>. ':''}${ab.length?'Abaixo: <b class="dn">'+ab.map(x=>AX[x[0]].toLowerCase()).join(', ')+'</b>. ':''}Correlação não é causa: campeões jogam mais com a bola e fazem mais gols, e isso aparece nos percentis de quem joga lá.</div></div></details></div></section>`}}
+ const sc=p.c&&p.c.ix!=null?p.c.ix:Math.round(arr.reduce((a,x)=>a+x[1],0)/Math.max(1,arr.length));
+ const ring=(val,lbl)=>{const R=46,C=2*Math.PI*R,cc=col(val);return`<div class="ring"><svg width="124" height="124" viewBox="0 0 124 124"><circle cx="62" cy="62" r="${R}" fill="none" stroke="#26332e" stroke-width="10"/><circle cx="62" cy="62" r="${R}" fill="none" stroke="${cc}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*val/100} ${C}" transform="rotate(-90 62 62)"/><text x="62" y="70" text-anchor="middle" font-size="34" font-weight="700" fill="#eaf1ee" font-family="Barlow Condensed">${val}</text></svg><span>${lbl}</span></div>`};
+ const tops=p.c?[...p.c.mt].sort((a,b)=>b[1]-a[1]).slice(0,6):[...arr].sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>[AX[x[0]],x[1]]);
+ const ar=p.c&&p.c.ar?p.c.ar.map(a=>a.toLowerCase()).join(' e '):'';
+ const t1=tops[0],w1=fracos[0];
+ const resumo=`${p.n} é ${POSN[p.pos].toLowerCase()}${ar?' do tipo <b>'+ar+'</b>':''}${t1?`. O que ele faz de melhor: <b class="up">${t1[0].toLowerCase()}</b>, mais que ${t1[1]}% dos jogadores da posição`:''}${w1?`. O que mais pode melhorar: <b class="dn">${AX[w1[0]].toLowerCase()}</b>`:''}.`;
+ $('perfil').innerHTML=`<section class="hero"><div class="w"><div class="hc">${fotoH(id,p.n,132)}<div class="hi"><div class="tag">${POSN[p.pos]}${p.pd?' · '+p.pd.join('/'):''}</div><h2>${p.n}</h2><div>${[lastLg[2],p.pais,p.pe?'pé '+(p.pe==='Right'?'direito':p.pe==='Left'?'esquerdo':'ambos'):'',p.alt?p.alt+' cm':''].filter(Boolean).map(t=>`<span class="pill">${t}</span>`).join('')}<span class="mu">${(idade+valor).slice(3)}</span></div></div>${ring(sc,p.c&&p.c.ix!=null?'nota geral (0–100)':'nível entre os pares')}</div>
+<p class="sum">${resumo}</p>
+<div class="sk">${tops.map(x=>`<div><b style="color:${col(x[1])}">${x[1]}</b><span>${x[0]}</span><small>melhor que ${x[1]}% da posição</small></div>`).join('')}</div></div></section>
 ${fic}
 <section><div class="w"><h2>O mapa</h2><p class="lead">Cada ponta é o percentil dele entre os ${POSN[p.pos].toLowerCase()}s da mesma edição (100 = o mais alto). Escolha a edição na tabela da seção seguinte.</p>
 <div class="two"><div class="card">${radar(p,fl,v,cmpV,cmpL)}<div class="leg"><span><s style="background:#43c493"></s>${p.n} · ${S[0]} · ${cn(S[1])} · ${S[2]}</span>${CMP?`<span><s style="background:#ff8f6b"></s>${cmpL}</span>`:''}</div></div>
 <div><h3 class="up">Pontos fortes</h3><ul class="lst">${fortesH}</ul><h3 class="dn" style="margin-top:16px">Pontos a melhorar</h3><ul class="lst">${fracosH}</ul><div class="note">Nesta edição: ${S[0]} · ${cn(S[1])} · ${S[3]} min${S[4]?' · nota '+num(S[4],2):''}. A lista de "a melhorar" só considera o que a posição pede.</div></div></div>${dif}</div></section>
-<section><div class="w"><h2>O que mudou ao longo do tempo</h2><p class="lead">Percentil por edição (verde = alto, laranja = baixo). Clique numa coluna para ver o mapa daquela edição.</p><div class="card scroll"><table class="heat"><tr><th></th>${yrs}</tr>${heat}${rt}</table></div>${mud}</div></section>
-<section><div class="w"><h2>Influência no clube</h2><p class="lead">Quanto o time depende dele: tempo em campo, nota acima ou abaixo da média do elenco e participação nos gols.</p><div class="card">${infH}</div>${oo}<div class="note">Participação em gols = (gols + assistências) ÷ gols do time. Minutos do time = soma dos minutos de todos os jogadores ÷ 11.</div></div></section>
+<section><div class="w"><h2>O que mudou ao longo do tempo</h2><p class="lead">Percentil por edição (verde = alto, laranja = baixo). Clique numa coluna para ver o mapa daquela edição.</p>${mud}<details><summary>Ver tabela completa por temporada</summary><div class="card scroll"><table class="heat"><tr><th></th>${yrs}</tr>${heat}${rt}</table></div></details></div></section>
+<section><div class="w"><h2>Influência no clube</h2><p class="lead">Quanto o time depende dele: tempo em campo, nota acima ou abaixo da média do elenco e participação nos gols.</p>${oo}<details><summary>Ver números por temporada</summary><div class="card">${infH}</div></details><div class="note">Participação em gols = (gols + assistências) ÷ gols do time. Minutos do time = soma dos minutos de todos os jogadores ÷ 11.</div></div></section>
 ${camp}
 <section><div class="w"><h2>Quem se parece com ele</h2><p class="lead">Parecidos pelo perfil na edição mais recente dele (${lastLg[0]}, ${cn(lastLg[1])}). Os "de hoje" vêm de 2022 a 2026 (ligas, Champions e Copa); os "do passado" vêm de Copas e Champions até 2014, medidos contra os pares da época.</p>
 <h3>Hoje</h3><div class="nb" id="nbh">${nbc(p.h,'h')}</div><h3 style="margin-top:20px">Do passado</h3><div class="nb" id="nbp">${nbc(p.pa,'p')}</div>
