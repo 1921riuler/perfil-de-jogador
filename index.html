@@ -111,6 +111,8 @@ button.cta:hover,a.cta:hover{filter:brightness(1.1);color:#06120d}
 .vr .l s{right:0}.vr .r s{left:0}
 .vr span{text-align:center;color:var(--mu)}
 .vr em{font-style:normal;font-weight:600;text-align:center}
+.chips button .d{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.ins{background:#12301f;border:1px solid #1e5a3d;border-radius:12px;padding:12px 16px;margin-top:14px;font-size:15px}
 @media(max-width:760px){.two{grid-template-columns:1fr}}
 </style>
 </head>
@@ -214,9 +216,9 @@ const FOTO=id=>`https://img.sofascore.com/api/v1/player/${id}/image`;
 const ini=n=>n.split(' ').filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
 const fotoH=(id,n,s)=>`<span class="ph" style="--s:${s}px"><img src="${FOTO(id)}" alt="${n}" loading="lazy" referrerpolicy="no-referrer" width="${s}" height="${s}" style="width:100%;height:100%;object-fit:cover" onerror="this.parentNode.textContent='${ini(n).replace(/'/g,'')}'"></span>`;
 const ZN={C:'Campeão',T:'Vaga grande (Champions/Libertadores)',V:'Vaga continental menor',M:'Meio de tabela',R:'Luta contra o rebaixamento',A:'Acesso',O:'Fase final'};
-let IDX=[],RES=null,CACHE={},CUR=null,SEL=0,CMP=null;
-Promise.all([fetch('indice.json').then(r=>r.json()),fetch('resumo.json').then(r=>r.json())]).then(([ix,R])=>{
- IDX=ix;RES=R;$('data').textContent=R.gerado.split('-').reverse().join('/');
+let IDADE=null,CF='all',IDX=[],RES=null,CACHE={},CUR=null,SEL=0,CMP=null;
+Promise.all([fetch('indice.json').then(r=>r.json()),fetch('resumo.json').then(r=>r.json()),fetch('idade.json').then(r=>r.json()).catch(()=>null)]).then(([ix,R,ID])=>{
+ IDX=ix;RES=R;IDADE=ID;$('data').textContent=R.gerado.split('-').reverse().join('/');
  $('kpis').innerHTML=[[R.perfis.toLocaleString('pt-BR'),'jogadores para explorar'],[(R.linhas_liga+R.linhas_torneio).toLocaleString('pt-BR'),'temporadas de jogadores analisadas'],['1966–2026','de história: Copas, Champions e ligas']].map(([a,b])=>`<div class="kpi"><b>${a}</b><span>${b}</span></div>`).join('');
  const c=R.consistencia.corr;
  $('testes').innerHTML=`<li>Motor de semelhança: dado o jogador numa temporada, ele mesmo em outra temporada aparece entre os 10 mais parecidos em ${Math.round(R.sim.autorreconhece*100)}% dos casos (acaso: ${num(R.sim.acaso*100,2)}%), em ${R.sim.n.toLocaleString('pt-BR')} testes.</li><li>Consistência entre fontes: o mesmo jogador, no mesmo ano, na liga e na Champions (${R.consistencia.n.toLocaleString('pt-BR')} casos): correlação de ${num(c.drible,2)} em dribles, ${num(c.aereo,2)} no jogo aéreo e ${num(c.passe,2)} na precisão de passe, mas só ${num(c.gol,2)} em gols e ${num(c.ast,2)} em assistências.</li><li>Na Copa de 2022 o padrão se repete (${R.consistencia_copa.n} jogadores): ${num(R.consistencia_copa.corr.drible,2)} em dribles, ${num(R.consistencia_copa.corr.aereo,2)} no jogo aéreo.</li><li>Estabilidade de um ano para o seguinte: ${num(R.estabilidade.aereo,2)} no jogo aéreo, ${num(R.estabilidade.drible,2)} em dribles, ${num(R.estabilidade.gol,2)} em gols.</li>`;
@@ -235,7 +237,7 @@ function busca(){const t=norm($('q').value.trim());if(t.length<2){$('res').inner
 async function abre(id){const x=IDX.find(z=>z[0]===id);if(!x)return;
  if(!CACHE[x[6]])CACHE[x[6]]=await fetch(`p/${x[6]}.json`).then(r=>r.json());
  const p=CACHE[x[6]][String(id)];if(!p)return;
- CUR={id,p};CMP=null;CP=null;const fl=p.pos==='G'?GK:OUT;
+ CUR={id,p};CMP=null;CP=null;CF='all';const fl=p.pos==='G'?GK:OUT;
  const lg=p.s.map((s,i)=>[s,i]).filter(([s])=>!isT(s[1])&&s[3]>=900);
  SEL=lg.length?lg[lg.length-1][1]:p.s.length-1;
  location.hash=id;render();$('perfil').scrollIntoView({behavior:'smooth'})}
@@ -316,12 +318,13 @@ ${fic}
 <div class="two"><div class="card">${radar(p,fl,v,cmpV,cmpL)}<div class="leg"><span><s style="background:#43c493"></s>${p.n} · ${S[0]} · ${cn(S[1])} · ${S[2]}</span>${CMP?`<span><s style="background:#ff8f6b"></s>${cmpL}</span>`:''}</div></div>
 <div><h3 class="up">Pontos fortes</h3><ul class="lst">${fortesH}</ul><h3 class="dn" style="margin-top:16px">Pontos a melhorar</h3><ul class="lst">${fracosH}</ul><div class="note">Nesta edição: ${S[0]} · ${cn(S[1])} · ${S[3]} min${S[4]?' · nota '+num(S[4],2):''}. A lista de "a melhorar" só considera o que a posição pede.</div></div></div>${dif}</div></section>
 <section><div class="w"><h2>O que mudou ao longo do tempo</h2><p class="lead">Percentil por edição (verde = alto, laranja = baixo). Clique numa coluna para ver o mapa daquela edição.</p>${mud}<details><summary>Ver tabela completa por temporada</summary><div class="card scroll"><table class="heat"><tr><th></th>${yrs}</tr>${heat}${rt}</table></div></details></div></section>
+${carreira(p,fl)}
 <section><div class="w"><h2>Influência no clube</h2><p class="lead">Quanto o time depende dele: tempo em campo, nota acima ou abaixo da média do elenco e participação nos gols.</p>${oo}<details><summary>Ver números por temporada</summary><div class="card">${infH}</div></details><div class="note">Participação em gols = (gols + assistências) ÷ gols do time. Minutos do time = soma dos minutos de todos os jogadores ÷ 11.</div></div></section>
 ${camp}
 <section><div class="w"><h2>Quem se parece com ele</h2><p class="lead">Parecidos pelo perfil na edição mais recente dele (${lastLg[0]}, ${cn(lastLg[1])}). Os "de hoje" vêm de 2022 a 2026 (ligas, Champions e Copa); os "do passado" vêm de Copas e Champions até 2014, medidos contra os pares da época.</p>
 <h3>Hoje</h3><div class="nb" id="nbh">${nbc(p.h,'h')}</div><h3 style="margin-top:20px">Do passado</h3><div class="nb" id="nbp">${nbc(p.pa,'p')}</div>
 <div class="note">Semelhança 100 = perfil idêntico; é relativa à base inteira e serve para ordenar, não como probabilidade.</div></div></section>`;
- $('perfil').onclick=e=>{if(e.target.closest('[data-share]')){cardJogador();return}const k=e.target.closest('[data-i]');if(k){SEL=+k.dataset.i;render();return}
+ $('perfil').onclick=e=>{if(e.target.closest('[data-share]')){cardJogador();return}const cf=e.target.closest('[data-cf]');if(cf){CF=cf.dataset.cf;render();return}const k=e.target.closest('[data-i]');if(k){SEL=+k.dataset.i;render();return}
   const nb=e.target.closest('[data-nb]');if(nb){const[t,pid,an]=nb.dataset.nb.split('|');CMP=(t==='h'?CUR.p.h:CUR.p.pa).find(x=>x[0]==pid&&x[4]==an);render();document.getElementById('perfil').querySelector('.card').scrollIntoView({behavior:'smooth',block:'center'});return}
   const o=e.target.closest('[data-open]');if(o)abre(+o.dataset.open)};cmpRender()}
 
@@ -339,7 +342,7 @@ function ringC(c,cx,cy,r,val,lbl){c.lineWidth=r*.2;c.lineCap='round';c.strokeSty
  txt(c,String(val),cx,cy+r*.36,`700 ${Math.round(r*1.05)}px "Barlow Condensed"`,CV.tx,'center');if(lbl)txt(c,lbl,cx,cy+r+r*.5,`500 ${Math.round(r*.3)}px Inter`,CV.mu,'center')}
 function base(c,titulo){const g=c.createLinearGradient(0,0,0,1350);g.addColorStop(0,'#10231b');g.addColorStop(.35,CV.bg);c.fillStyle=g;c.fillRect(0,0,1080,1350);
  txt(c,titulo,60,78,'700 30px "Barlow Condensed"',CV.ac);txt(c,'@1921riuler',1020,78,'600 28px Inter',CV.mu,'right');c.fillStyle=CV.ln;c.fillRect(60,100,960,2)}
-function foot(c,nota){c.fillStyle=CV.ln;c.fillRect(60,1250,960,2);txt(c,'1921riuler.github.io/perfil-de-jogador',60,1298,'600 26px Inter',CV.ac);txt(c,nota,1020,1298,'500 20px Inter',CV.mu,'right')}
+function foot(c){c.fillStyle=CV.ln;c.fillRect(60,1290,960,2);txt(c,'1921riuler.github.io/perfil-de-jogador',540,1328,'600 24px Inter',CV.ac,'center')}
 async function fontes(){try{await Promise.all([document.fonts.load('700 40px "Barlow Condensed"'),document.fonts.load('500 24px Inter'),document.fonts.load('600 24px Inter')])}catch(e){}}
 function mostra(cv,nome){const u=cv.toDataURL('image/png');$('shimg').src=u;$('shdl').href=u;$('shdl').download=nome+'.png';$('shm').classList.add('on')}
 $('shcl').onclick=()=>$('shm').classList.remove('on');$('shm').onclick=e=>{if(e.target.id==='shm')$('shm').classList.remove('on')};
@@ -349,28 +352,67 @@ function infoP(p,S){const fl=p.pos==='G'?GK:OUT;const v=unpack(S[5],fl.length);c
  const tops=p.c?[...p.c.mt].sort((a,b)=>b[1]-a[1]).slice(0,6):[...arr].sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>[AX[x[0]],x[1]]);
  const rel=REL[p.pos];const fr=arr.filter(x=>rel.includes(x[0])).sort((a,b)=>a[1]-b[1]).filter(x=>x[1]<=40).slice(0,2).map(x=>[AX[x[0]],x[1]]);
  return{fl,v,arr,sc,tops,fr,ar:p.c&&p.c.ar?p.c.ar:[]}}
-async function cardJogador(){const{id,p}=CUR;const S=p.s[SEL];const I=infoP(p,S);await fontes();const img=await imgLoad(id);
+const AXS={gol:'Gols',chute:'Finaliz.',ast:'Assist.',passech:'Passes-chave',drible:'Dribles',defesa:'Desarmes',corte:'Cortes',duelo:'Duelos',aereo:'Aéreo',falta:'Faltas sofr.',passe:'Passe',saves:'Defesas'};
+function radarC(c,cx,cy,R,fl,vals){const n=fl.length;const pt=(i,v)=>{const a=-Math.PI/2+2*Math.PI*i/n;return[cx+R*v/100*Math.cos(a),cy+R*v/100*Math.sin(a)]};
+ c.lineWidth=1.5;c.strokeStyle=CV.ln;for(const k of[25,50,75,100]){c.beginPath();fl.forEach((_,i)=>{const[x,y]=pt(i,k);i?c.lineTo(x,y):c.moveTo(x,y)});c.closePath();c.stroke()}
+ fl.forEach((f,i)=>{const[x,y]=pt(i,100);c.beginPath();c.moveTo(cx,cy);c.lineTo(x,y);c.stroke();const a=-Math.PI/2+2*Math.PI*i/n;const lx=cx+(R+26)*Math.cos(a),ly=cy+(R+20)*Math.sin(a);txt(c,AXS[f],lx,ly+6,'500 19px Inter',CV.mu,Math.abs(lx-cx)<10?'center':lx>cx?'left':'right')});
+ c.beginPath();vals.forEach((v,i)=>{const[x,y]=pt(i,v==null?0:v);i?c.lineTo(x,y):c.moveTo(x,y)});c.closePath();c.fillStyle='rgba(67,196,147,.28)';c.fill();c.lineWidth=3.5;c.strokeStyle=CV.ac;c.stroke();
+ vals.forEach((v,i)=>{if(v==null)return;const[x,y]=pt(i,v);c.beginPath();c.arc(x,y,5,0,7);c.fillStyle=CV.ac;c.fill()})}
+function box(c,x,y,w,h,tit,cor){c.fillStyle=CV.sf;c.beginPath();c.roundRect(x,y,w,h,18);c.fill();c.strokeStyle=CV.ln;c.lineWidth=2;c.stroke();txt(c,tit,x+20,y+36,'700 26px "Barlow Condensed"',cor||CV.ac)}
+function mudancas(p){const fl=p.pos==='G'?GK:OUT;const ev=p.s.map((s,i)=>[s,i]).filter(([s])=>!isT(s[1])&&s[3]>=600);if(ev.length<2)return null;const rec=ev[ev.length-1][0],ant=ev.slice(0,-1);const vr=unpack(rec[5],fl.length);
+ const va=fl.map((f,i)=>{let a=0,w=0;ant.forEach(([s])=>{const u=unpack(s[5],fl.length)[i];if(u!=null){a+=u*s[3];w+=s[3]}});return w?a/w:null});
+ const lim=f=>(f==='gol'||f==='ast')?18:10;const dl=fl.map((f,i)=>[f,vr[i],va[i]]).filter(x=>x[1]!=null&&x[2]!=null).map(x=>[x[0],x[1]-x[2]]);
+ return{up:dl.filter(x=>x[1]>=lim(x[0])).sort((a,b)=>b[1]-a[1]).slice(0,2),dn:dl.filter(x=>x[1]<=-lim(x[0])).sort((a,b)=>a[1]-b[1]).slice(0,2),ano:rec[0]}}
+function diffCamp(p,v,fl){const A=RES.campeao&&RES.campeao[p.pos];if(!A)return null;const d=fl.map((f,i)=>[f,v[i]==null||!A.f[f]?null:v[i]-A.f[f][0]]).filter(x=>x[1]!=null);
+ return{ac:[...d].sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>=12).slice(0,2),ab:[...d].sort((a,b)=>a[1]-b[1]).filter(x=>x[1]<=-12).slice(0,2),n:d.length}}
+async function cardJogador(){const{id,p}=CUR;const S=p.s[SEL];const I=infoP(p,S);await fontes();const img=await imgLoad(id);const c0=p.c;
  const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const c=cv.getContext('2d');base(c,'PERFIL DE JOGADOR');
- circImg(c,img,180,265,110,p.n);
- c.font='700 80px "Barlow Condensed"';let L=wrapT(c,p.n,500);let fs=80;if(L.length>2||(L.length===2&&false)){fs=64;c.font=`700 ${fs}px "Barlow Condensed"`;L=wrapT(c,p.n,500)}
- if(L.length>2)L=[L[0],L.slice(1).join(' ')];
- let y=L.length===1?262:228;L.forEach(t=>{txt(c,t,320,y,`700 ${fs}px "Barlow Condensed"`,CV.tx);y+=fs*.95});
- const sub=[POSN[p.pos],S[2],p.id?Math.floor(p.id)+' anos':''].filter(Boolean).join(' · ');txt(c,sub,320,y+6,'500 26px Inter',CV.mu);
- ringC(c,930,250,70,I.sc,p.c&&p.c.ix!=null?'nota geral':'nível');
- let ty=y+48;let tx=320;(I.ar.length?I.ar:[]).forEach(a=>{c.font='600 22px Inter';const w=c.measureText(a).width+28;c.fillStyle='#12301f';c.beginPath();c.roundRect(tx,ty-26,w,38,19);c.fill();txt(c,a,tx+14,ty,'600 22px Inter',CV.ac);tx+=w+10});
- // resumo
- const t1=I.tops[0];const res=`${t1?`Faz ${lc(t1[0])} melhor que ${t1[1]}% dos ${POSN[p.pos].toLowerCase()}s.`:''}${I.fr[0]?` Ponto a melhorar: ${I.fr[0][0].toLowerCase()}.`:''}`;
- c.font='500 30px Inter';wrapT(c,res,960).slice(0,2).forEach((t,i)=>txt(c,t,60,490+i*42,'500 30px Inter',CV.tx));
- txt(c,'PONTOS FORTES',60,610,'700 30px "Barlow Condensed"',CV.ac);
- I.tops.forEach((t,i)=>{const x=60+(i%3)*330,yy=632+Math.floor(i/3)*195;c.fillStyle=CV.sf;c.beginPath();c.roundRect(x,yy,300,178,18);c.fill();c.strokeStyle=CV.ln;c.lineWidth=2;c.stroke();
-  txt(c,String(t[1]),x+150,yy+82,'700 84px "Barlow Condensed"',col(t[1]),'center');c.font='600 23px Inter';wrapT(c,t[0],260).slice(0,2).forEach((l,k)=>txt(c,l,x+150,yy+120+k*27,'600 23px Inter',CV.tx,'center'))});
- // melhorar
- txt(c,'PONTOS A MELHORAR',60,1045,'700 30px "Barlow Condensed"',CV.qu);
- if(I.fr.length)I.fr.forEach((t,i)=>{const x=60+i*490;c.fillStyle=CV.sf;c.beginPath();c.roundRect(x,1065,470,80,14);c.fill();txt(c,String(t[1]),x+24,1120,'700 52px "Barlow Condensed"',CV.qu);txt(c,t[0],x+100,1114,'600 24px Inter',CV.tx)});
- else txt(c,'Nenhum ponto abaixo do percentil 40 nas medidas da posição.',60,1110,'500 24px Inter',CV.mu);
+ circImg(c,img,170,250,100,p.n);
+ let fs=76;c.font=`700 ${fs}px "Barlow Condensed"`;let L=wrapT(c,p.n,520);if(L.length>2){fs=62;c.font=`700 ${fs}px "Barlow Condensed"`;L=wrapT(c,p.n,520)}if(L.length>2)L=[L[0],L.slice(1).join(' ')];
+ let y=L.length===1?215:190;L.forEach(t=>{txt(c,t,300,y,`700 ${fs}px "Barlow Condensed"`,CV.tx);y+=fs*.92});
+ txt(c,[POSN[p.pos],S[2],p.id?Math.floor(p.id)+' anos':''].filter(Boolean).join(' · '),300,y+2,'500 24px Inter',CV.mu);
+ const bio=[c0&&c0.v?'€ '+(c0.v>=1e6?num(c0.v/1e6,1)+' mi':Math.round(c0.v/1e3)+' mil'):'',c0&&c0.k?'contrato até '+c0.k:'',p.alt?(p.alt/100).toFixed(2).replace('.',',')+' m':'',p.pe?'pé '+(p.pe==='Right'||p.pe==='R'?'direito':p.pe==='Left'||p.pe==='L'?'esquerdo':'ambos'):'',c0&&c0.pa?c0.pa:p.pais||''].filter(Boolean).join(' · ');
+ txt(c,bio,300,y+34,'500 21px Inter',CV.mu);
+ ringC(c,940,225,66,I.sc,p.c&&p.c.ix!=null?'nota geral':'nível entre os pares');
+ let ty=y+82,tx=300;I.ar.forEach(a=>{c.font='600 21px Inter';const w=c.measureText(a).width+26;c.fillStyle='#12301f';c.beginPath();c.roundRect(tx,ty-26,w,36,18);c.fill();txt(c,a,tx+13,ty-1,'600 21px Inter',CV.ac);tx+=w+10});
+ if(c0&&c0.td!=null){const t=c0.td>=0.25?'▲ em alta':c0.td<=-0.25?'▼ em queda':'● estável';txt(c,t,tx+4,ty-1,'600 21px Inter',c0.td>=0.25?CV.ac:c0.td<=-0.25?CV.qu:CV.mu)}
+ const t1=I.tops[0];const res=`${t1?`Faz ${lc(t1[0])} melhor que ${t1[1]}% dos ${POSN[p.pos].toLowerCase()}s.`:''}${I.fr[0]?` Ponto a melhorar: ${lc(I.fr[0][0])}.`:''}`;
+ c.font='500 28px Inter';wrapT(c,res,960).slice(0,2).forEach((t,i)=>txt(c,t,60,462+i*38,'500 28px Inter',CV.tx));
+ // radar + barras
+ txt(c,'MAPA DE HABILIDADES',60,555,'700 26px "Barlow Condensed"',CV.ac);radarC(c,270,765,138,I.fl,I.v);
+ txt(c,'PONTOS FORTES',570,555,'700 26px "Barlow Condensed"',CV.ac);
+ I.tops.slice(0,5).forEach((t,i)=>{const yy=575+i*56;c.font='600 21px Inter';let lab=t[0];while(c.measureText(lab).width>300&&lab.length>5)lab=lab.slice(0,-1);txt(c,lab,570,yy+22,'600 21px Inter',CV.tx);
+  c.fillStyle='#0f1815';c.beginPath();c.roundRect(570,yy+30,380,12,6);c.fill();c.fillStyle=col(t[1]);c.beginPath();c.roundRect(570,yy+30,Math.max(10,380*t[1]/100),12,6);c.fill();txt(c,String(t[1]),1020,yy+42,'700 34px "Barlow Condensed"',col(t[1]),'right')});
+ txt(c,'A MELHORAR',570,876,'700 26px "Barlow Condensed"',CV.qu);
+ if(I.fr.length)I.fr.forEach((t,i)=>{const yy=886+i*42;txt(c,t[0],570,yy+22,'600 21px Inter',CV.tx);txt(c,String(t[1]),1020,yy+24,'700 34px "Barlow Condensed"',CV.qu,'right')});
+ else txt(c,'Nada abaixo do percentil 40.',570,930,'500 21px Inter',CV.mu);
+ // caixas
+ const by=985,bh=230,bw=300;
+ // 1 evolucao
+ box(c,60,by,bw,bh,'EVOLUÇÃO');
+ let pts=c0&&c0.tr?c0.tr.filter(r=>r[8]!=null&&r[7]>=450).map(r=>[r[0],r[8]]):p.s.filter(s=>!isT(s[1])&&s[3]>=450&&s[4]).map(s=>[s[0],s[4]]);
+ const lbl=c0&&c0.tr?'score':'nota';
+ if(pts.length>=2){pts=pts.slice(-7);const mn=Math.min(...pts.map(x=>x[1])),mx=Math.max(...pts.map(x=>x[1])),rg=(mx-mn)||1;const X=i=>80+i*(260/(pts.length-1)),Y=v=>by+150-(v-mn)/rg*70;
+  c.beginPath();pts.forEach((q,i)=>i?c.lineTo(X(i),Y(q[1])):c.moveTo(X(i),Y(q[1])));c.strokeStyle=CV.ac;c.lineWidth=4;c.stroke();
+  pts.forEach((q,i)=>{c.beginPath();c.arc(X(i),Y(q[1]),6,0,7);c.fillStyle=CV.ac;c.fill();if(i===0||i===pts.length-1||q[1]===mx)txt(c,c0&&c0.tr?String(q[1]):num(q[1],1),X(i),Y(q[1])-14,'700 22px "Barlow Condensed"',CV.tx,'center');txt(c,String(q[0]).slice(-2),X(i),by+190,'500 17px Inter',CV.mu,'center')});
+  const dl=pts[pts.length-1][1]-pts[0][1];txt(c,`${lbl} · ${dl>=0?'+':''}${c0&&c0.tr?Math.round(dl):num(dl,1)} desde ${pts[0][0]}`,80,by+216,'500 17px Inter',CV.mu)}
+ else txt(c,'Poucas temporadas para traçar.',80,by+120,'500 20px Inter',CV.mu);
+ // 2 clube
+ box(c,390,by,bw,bh,'NO CLUBE');
+ const ln=[];const lg=lastEd(p);if(c0&&c0.ti!=null)ln.push([c0.ti+'%','dos minutos do time']);if(lg[8]!=null)ln.push([lg[8]+'%','dos gols do time']);if(lg[7]!=null)ln.push([(lg[7]>0?'+':'')+num(lg[7],2),'nota vs. elenco']);if(p.oo)ln.push([(p.oo.dp>0?'+':'')+num(p.oo.dp,2),'pts/jogo com ele']);
+ const tit=c0&&c0.tr?c0.tr.filter(r=>r[6]==='C').map(r=>r[0]):[];if(tit.length)ln.push([String(tit.length)+'×','campeão ('+tit.slice(-2).join(', ')+')']);
+ ln.slice(0,4).forEach((q,i)=>{const yy=by+78+i*40;txt(c,q[0],410,yy,'700 34px "Barlow Condensed"',CV.tx);c.font='700 34px "Barlow Condensed"';txt(c,q[1],410+c.measureText(q[0]).width+12,yy-2,'500 17px Inter',CV.mu)});
+ if(!ln.length)txt(c,'Sem medida de influência.',410,by+110,'500 20px Inter',CV.mu);
+ // 3 campeao
+ box(c,720,by,bw,bh,'E OS CAMPEÕES?',CV.al);const dc=diffCamp(p,I.v,I.fl);let yy=by+72;
+ if(dc){c.font='500 20px Inter';const w=(t,col_,sh)=>{txt(c,sh,740,yy,'700 22px Inter',col_);wrapT(c,t,230).slice(0,3).forEach(l=>{txt(c,l,772,yy,'500 20px Inter',CV.tx);yy+=26});yy+=12};
+  if(dc.ac.length)w('Acima do típico de campeão em '+dc.ac.map(x=>AXS[x[0]].toLowerCase()).join(' e '),CV.ac,'▲');
+  if(dc.ab.length)w('Abaixo em '+dc.ab.map(x=>AXS[x[0]].toLowerCase()).join(' e '),CV.qu,'▼');
+  if(!dc.ac.length&&!dc.ab.length)w('Perfil dentro do típico dos campeões da posição',CV.mu,'●')}
+ const mu=mudancas(p);if(mu&&(mu.up.length||mu.dn.length)&&yy<by+170){const t=[mu.up.length?'Evoluiu: '+mu.up.map(x=>AXS[x[0]].toLowerCase()).join(', '):'',mu.dn.length?'Piorou: '+mu.dn.map(x=>AXS[x[0]].toLowerCase()).join(', '):''].filter(Boolean).join(' · ');wrapT(c,t,250).slice(0,2).forEach(l=>{txt(c,l,740,yy,'500 18px Inter',CV.mu);yy+=24})}
  const h=p.h&&p.h[0],pa=p.pa&&p.pa[0];
- if(h)txt(c,`Parecido hoje: ${h[1]} (${h[5]})`+(pa?`  ·  do passado: ${pa[1]} (${pa[5]})`:''),60,1205,'600 24px Inter',CV.mu);
- foot(c,'Fonte: Sofascore');mostra(cv,'perfil-'+slug(p.n))}
+ if(h)txt(c,`Parecido hoje: ${h[1]} (${h[5]})`+(pa?`  ·  do passado: ${pa[1]} (${pa[5]})`:''),60,1262,'600 22px Inter',CV.mu);
+ foot(c);mostra(cv,'perfil-'+slug(p.n))}
 function cmpRender(){if(!CUR)return;const{p}=CUR;
  const sug=[...(p.h||[]).slice(0,2),...(p.pa||[]).slice(0,1)].filter(x=>IDX.some(z=>z[0]===x[0])).map(x=>`<button data-cp="${x[0]}">${x[1]}</button>`).join('');
  $('cmpsec').innerHTML=`<section><div class="w"><h2>Comparar lado a lado</h2><p class="lead">Escolha outro jogador e veja os dois na mesma tela, com a imagem do confronto pronta para post. Funciona melhor entre jogadores da mesma posição.</p><input id="q2" placeholder="Digite o nome do outro jogador…" autocomplete="off"><div class="res" id="res2"></div>${sug?`<div class="chips"><span class="mu" style="align-self:center">Sugestões (parecidos com ele):</span>${sug}</div>`:''}<div id="cmpout"></div></div></section>`;
@@ -404,7 +446,33 @@ async function cardConfronto(){const d=cmpData();if(!d)return;await fontes();con
   txt(c,AX[f].replace('Desarmes e interceptações','Desarmes + intercept.'),540,yy+h/2+8,'600 20px Inter',CV.tx,'center');
   txt(c,String(x),50,yy+h/2+10,'700 30px "Barlow Condensed"',wa?CV.ac:CV.mu,'right');txt(c,String(y),1030,yy+h/2+10,'700 30px "Barlow Condensed"',wb?CV.ac:CV.mu,'left')});
  const ver=veredito(d);c.font='500 26px Inter';wrapT(c,ver,960).slice(0,2).forEach((t,i)=>txt(c,t,60,y0+rows.length*h+50+i*36,'500 26px Inter',CV.tx));
- foot(c,'Fonte: Sofascore');mostra(cv,'confronto-'+slug(d.A.n)+'-x-'+slug(d.B.n))}
+ foot(c);mostra(cv,'confronto-'+slug(d.A.n)+'-x-'+slug(d.B.n))}
+
+const CCOL=['#43c493','#f2c14e','#ff8f6b','#7aa2f7','#c792ea','#89ddff','#e6b17e','#a5e075'];
+function lineSvg(series,o){const W=o.w||560,H=o.h||230,L=44,R=14,T=16,B=30;const xs=series.flatMap(s=>s.pts.map(q=>q[0])),ys=series.flatMap(s=>s.pts.map(q=>q[1]));
+ let x0=o.x0??Math.min(...xs),x1=o.x1??Math.max(...xs),y0=o.y0??Math.floor(Math.min(...ys)/10)*10,y1=o.y1??Math.ceil(Math.max(...ys)/10)*10;if(x1===x0)x1=x0+1;if(y1===y0)y1=y0+10;
+ const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>T+(1-(v-y0)/(y1-y0))*(H-T-B);let g='';
+ for(let k=0;k<=4;k++){const v=y0+(y1-y0)*k/4;g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#26332e"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#9bada6">${Math.round(v)}${o.suf||''}</text>`}
+ const step=Math.max(1,Math.round((x1-x0)/8));for(let v=Math.ceil(x0);v<=x1;v+=step)g+=`<text x="${X(v)}" y="${H-10}" text-anchor="middle" font-size="11" fill="#9bada6">${o.xf?o.xf(v):v}</text>`;
+ if(o.mark!=null&&o.mark>=x0&&o.mark<=x1)g+=`<line x1="${X(o.mark)}" x2="${X(o.mark)}" y1="${T}" y2="${H-B}" stroke="#f2c14e" stroke-dasharray="4 4"/><text x="${X(o.mark)}" y="${T+10}" text-anchor="${o.mark>(x0+x1)/2?'end':'start'}" dx="${o.mark>(x0+x1)/2?-5:5}" font-size="12" fill="#f2c14e">${o.markL||''}</text>`;
+ series.forEach(se=>{const pts=[...se.pts].sort((a,b)=>a[0]-b[0]);g+=`<polyline fill="none" stroke="${se.c}" stroke-width="2.4" points="${pts.map(q=>X(q[0])+','+Y(q[1])).join(' ')}"/>`+pts.map(q=>`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="${o.r||4}" fill="${se.c}" stroke="#141d1a" stroke-width="1.5"><title>${q[2]||''}</title></circle>`).join('')});
+ return`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">${g}</svg>`}
+function carreira(p,fl){
+ const ed=p.s.map(s=>{const u=unpack(s[5],fl.length).filter(x=>x!=null);return{ano:s[0],comp:s[1],clube:s[2],m:s[3],nota:s[4],niv:u.length?Math.round(u.reduce((a,b)=>a+b,0)/u.length):null}}).filter(e=>e.niv!=null);
+ const comps=[...new Set(ed.map(e=>e.comp))];const cc={};comps.forEach((c,i)=>cc[c]=CCOL[i%CCOL.length]);if(CF!=='all'&&!comps.includes(CF))CF='all';
+ const chips=`<div class="chips" style="margin:0 0 14px"><button data-cf="all" class="${CF==='all'?'on':''}">Todas</button>${comps.map(c=>`<button data-cf="${c}" class="${CF===c?'on':''}"><span class="d" style="background:${cc[c]}"></span>${cn(c)}</button>`).join('')}</div>`;
+ const vis=ed.filter(e=>CF==='all'||e.comp===CF);
+ const ser=(CF==='all'?comps:[CF]).map(c=>({c:cc[c],pts:vis.filter(e=>e.comp===c).map(e=>[e.ano,e.niv,`${e.ano} · ${cn(e.comp)} · ${e.clube} · nível ${e.niv} · ${e.m} min`])})).filter(x=>x.pts.length);
+ const cht=ser.length&&vis.length>1?lineSvg(ser,{y0:0,y1:100,xf:v=>v,x0:Math.min(...vis.map(e=>e.ano))-.5,x1:Math.max(...vis.map(e=>e.ano))+.5}):'<p class="mu">Poucas edições nesta competição para traçar uma linha.</p>';
+ const tab=`<div class="scroll"><table><tr><th>Ano</th><th>Competição</th><th>Clube</th><th>Minutos</th><th>Nota média</th><th>Nível (0–100)</th></tr>${[...vis].reverse().map(e=>`<tr><td>${e.ano}</td><td><span class="d" style="display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:${cc[e.comp]}"></span>${cn(e.comp)}</td><td>${e.clube}</td><td>${e.m}</td><td>${e.nota?num(e.nota,2):'–'}</td><td><b style="color:${col(e.niv)}">${e.niv}</b></td></tr>`).join('')}</table></div>`;
+ // idade
+ let idh='';const I=IDADE&&IDADE[p.pos];
+ if(I){const age=p.c?Math.floor(p.c.a):p.id?Math.floor(p.id):null;const prod=p.pos==='G'?null:Object.entries(I.prod).map(([a,v])=>[+a,v,`${a} anos: índice ${v}`]);const ret=Object.entries(I.ret).filter(([a])=>+a<=38).map(([a,v])=>[+a,v,`${a} anos: ${v}% seguem titulares`]);
+  const a90=prod?(prod.find(x=>x[0]>25&&x[1]<=90)||[])[0]:null;const r=a=>I.ret[a];const q=age&&r(age)!=null?[r(age),r(Math.min(38,age+3))]:null;
+  const ins=[prod&&a90?`Em média, ${POSN[p.pos].toLowerCase()}s passam a produzir <b>10% menos gols+assistências por 90</b> a partir dos <b>${a90} anos</b>.`:'',prod?`Pico de produção por volta dos ${I.pico} anos.`:'',q&&age>=22?`Aos ${age} anos, <b>${Math.round(q[0])}%</b> dos ${POSN[p.pos].toLowerCase()}s titulares seguem titulares nas 14 ligas medidas na temporada seguinte; aos ${Math.min(38,age+3)}, esse número cai para <b>${Math.round(q[1])}%</b>.`:''].filter(Boolean).join(' ');
+  const mk=age?{mark:age,markL:age+' anos'}:{};
+  idh=`<h3 style="margin-top:26px">Ponto de virada: o que a idade costuma fazer com ${POSN[p.pos].toLowerCase()}s</h3><div class="two" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">${prod?`<div class="card"><h3 style="font-size:17px">Produção de gols + assistências por 90</h3>${lineSvg([{c:'#43c493',pts:prod}],{y0:40,y1:120,x0:18,x1:38,...mk,w:520,h:210})}<div class="note">Índice: 100 = nível aos 25 anos. Mede a mudança dentro do mesmo jogador de um ano para o seguinte.</div></div>`:''}<div class="card"><h3 style="font-size:17px">Quem segue titular no ano seguinte</h3>${lineSvg([{c:'#f2c14e',pts:ret}],{y0:20,y1:80,x0:20,x1:38,suf:'%',...mk,w:520,h:210})}<div class="note">% dos que jogaram 900+ minutos e repetem 900+ minutos no ano seguinte. Inclui quem sai das 14 ligas medidas.</div></div></div><div class="ins">${ins||'Idade dele indisponível: veja só as curvas da posição.'}</div><div class="note">Base: ${I.jog.toLocaleString('pt-BR')} ${POSN[p.pos].toLowerCase()}s e ${I.n.toLocaleString('pt-BR')} temporadas em 14 ligas nacionais (2012/13 a 2025/26), dataset aberto do Transfermarkt. É a média da posição, não uma previsão individual.</div>`}
+ return`<section><div class="w"><h2>Carreira ano a ano</h2><p class="lead">O nível dele (média dos percentis em cada edição) por temporada. Escolha uma competição para ver só ela.</p>${chips}<div class="card">${cht}</div><details open><summary>Tabela por edição</summary><div class="card">${tab}</div></details>${idh}</div></section>`}
 </script>
 <script data-goatcounter="https://1921riuler.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
