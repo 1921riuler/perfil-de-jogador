@@ -94,6 +94,23 @@ summary{cursor:pointer;color:var(--ac);font-weight:600;font-size:14px;padding:8p
 summary::-webkit-details-marker{display:none}
 details[open] summary{margin-bottom:12px}
 .kpi b{font-size:44px}
+button.cta,a.cta{background:var(--ac);color:#06120d;border:0;border-radius:99px;padding:10px 20px;font-weight:600;font-size:15px;text-decoration:none;display:inline-block;cursor:pointer}
+button.cta:hover,a.cta:hover{filter:brightness(1.1);color:#06120d}
+.shm{position:fixed;inset:0;background:rgba(5,9,8,.92);display:none;z-index:50;overflow:auto;padding:20px}
+.shm.on{display:block}
+.shm .in{max-width:520px;margin:0 auto;text-align:center}
+.shm img{width:100%;height:auto;border-radius:12px;border:1px solid var(--ln)}
+.shm .bt{display:flex;gap:10px;justify-content:center;margin:14px 0;flex-wrap:wrap}
+.vh{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:18px 0}
+.vh>div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.vh b{font:700 26px 'Barlow Condensed',sans-serif}
+.vs{font:700 34px 'Barlow Condensed',sans-serif;color:var(--mu)}
+.vr{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(90px,1.1fr) minmax(0,1fr) 34px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.vr i{display:block;height:12px;background:#0f1815;border-radius:6px;position:relative;overflow:hidden}
+.vr i s{position:absolute;top:0;bottom:0;border-radius:6px}
+.vr .l s{right:0}.vr .r s{left:0}
+.vr span{text-align:center;color:var(--mu)}
+.vr em{font-style:normal;font-weight:600;text-align:center}
 @media(max-width:760px){.two{grid-template-columns:1fr}}
 </style>
 </head>
@@ -161,6 +178,8 @@ details[open] summary{margin-bottom:12px}
 <div class="chips" id="chips"></div>
 </div></section>
 <div id="perfil"></div>
+<div id="cmpsec"></div>
+<div class="shm" id="shm"><div class="in"><img id="shimg" alt="Imagem para post"><div class="bt"><a class="cta" id="shdl" download="perfil.png">Baixar imagem</a><button id="shcl">Fechar</button></div><p class="mu" style="font-size:13px">No celular, segure a imagem para salvar. Formato 1080×1350, ideal para Instagram e LinkedIn.</p></div></div>
 <section id="limites"><div class="w"><details><summary>Metodologia, testes e limites (para quem quer os detalhes)</summary>
 <h2>O que dá para confiar (e o que não)</h2>
 <div class="two">
@@ -216,7 +235,7 @@ function busca(){const t=norm($('q').value.trim());if(t.length<2){$('res').inner
 async function abre(id){const x=IDX.find(z=>z[0]===id);if(!x)return;
  if(!CACHE[x[6]])CACHE[x[6]]=await fetch(`p/${x[6]}.json`).then(r=>r.json());
  const p=CACHE[x[6]][String(id)];if(!p)return;
- CUR={id,p};CMP=null;const fl=p.pos==='G'?GK:OUT;
+ CUR={id,p};CMP=null;CP=null;const fl=p.pos==='G'?GK:OUT;
  const lg=p.s.map((s,i)=>[s,i]).filter(([s])=>!isT(s[1])&&s[3]>=900);
  SEL=lg.length?lg[lg.length-1][1]:p.s.length-1;
  location.hash=id;render();$('perfil').scrollIntoView({behavior:'smooth'})}
@@ -288,9 +307,9 @@ ${trT?`<h3 style="margin-top:22px">Trajetória: o que mudou e o clube em volta</
  const tops=p.c?[...p.c.mt].sort((a,b)=>b[1]-a[1]).slice(0,6):[...arr].sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>[AX[x[0]],x[1]]);
  const ar=p.c&&p.c.ar?p.c.ar.map(a=>a.toLowerCase()).join(' e '):'';
  const t1=tops[0],w1=fracos[0];
- const resumo=`${p.n} é ${POSN[p.pos].toLowerCase()}${ar?' do tipo <b>'+ar+'</b>':''}${t1?`. O que ele faz de melhor: <b class="up">${t1[0].toLowerCase()}</b>, mais que ${t1[1]}% dos jogadores da posição`:''}${w1?`. O que mais pode melhorar: <b class="dn">${AX[w1[0]].toLowerCase()}</b>`:''}.`;
+ const resumo=`${p.n} é ${POSN[p.pos].toLowerCase()}${ar?' do tipo <b>'+ar+'</b>':''}${t1?`. O que ele faz de melhor: <b class="up">${lc(t1[0])}</b>, mais que ${t1[1]}% dos jogadores da posição`:''}${w1?`. O que mais pode melhorar: <b class="dn">${AX[w1[0]].toLowerCase()}</b>`:''}.`;
  $('perfil').innerHTML=`<section class="hero"><div class="w"><div class="hc">${fotoH(id,p.n,132)}<div class="hi"><div class="tag">${POSN[p.pos]}${p.pd?' · '+p.pd.join('/'):''}</div><h2>${p.n}</h2><div>${[lastLg[2],p.pais,p.pe?'pé '+(p.pe==='Right'?'direito':p.pe==='Left'?'esquerdo':'ambos'):'',p.alt?p.alt+' cm':''].filter(Boolean).map(t=>`<span class="pill">${t}</span>`).join('')}<span class="mu">${(idade+valor).slice(3)}</span></div></div>${ring(sc,p.c&&p.c.ix!=null?'nota geral (0–100)':'nível entre os pares')}</div>
-<p class="sum">${resumo}</p>
+<p class="sum">${resumo}</p><p style="margin:16px 0 0"><button class="cta" data-share="1">Gerar imagem para post</button></p>
 <div class="sk">${tops.map(x=>`<div><b style="color:${col(x[1])}">${x[1]}</b><span>${x[0]}</span><small>melhor que ${x[1]}% da posição</small></div>`).join('')}</div></div></section>
 ${fic}
 <section><div class="w"><h2>O mapa</h2><p class="lead">Cada ponta é o percentil dele entre os ${POSN[p.pos].toLowerCase()}s da mesma edição (100 = o mais alto). Escolha a edição na tabela da seção seguinte.</p>
@@ -302,9 +321,90 @@ ${camp}
 <section><div class="w"><h2>Quem se parece com ele</h2><p class="lead">Parecidos pelo perfil na edição mais recente dele (${lastLg[0]}, ${cn(lastLg[1])}). Os "de hoje" vêm de 2022 a 2026 (ligas, Champions e Copa); os "do passado" vêm de Copas e Champions até 2014, medidos contra os pares da época.</p>
 <h3>Hoje</h3><div class="nb" id="nbh">${nbc(p.h,'h')}</div><h3 style="margin-top:20px">Do passado</h3><div class="nb" id="nbp">${nbc(p.pa,'p')}</div>
 <div class="note">Semelhança 100 = perfil idêntico; é relativa à base inteira e serve para ordenar, não como probabilidade.</div></div></section>`;
- $('perfil').onclick=e=>{const k=e.target.closest('[data-i]');if(k){SEL=+k.dataset.i;render();return}
+ $('perfil').onclick=e=>{if(e.target.closest('[data-share]')){cardJogador();return}const k=e.target.closest('[data-i]');if(k){SEL=+k.dataset.i;render();return}
   const nb=e.target.closest('[data-nb]');if(nb){const[t,pid,an]=nb.dataset.nb.split('|');CMP=(t==='h'?CUR.p.h:CUR.p.pa).find(x=>x[0]==pid&&x[4]==an);render();document.getElementById('perfil').querySelector('.card').scrollIntoView({behavior:'smooth',block:'center'});return}
-  const o=e.target.closest('[data-open]');if(o)abre(+o.dataset.open)}}
+  const o=e.target.closest('[data-open]');if(o)abre(+o.dataset.open)};cmpRender()}
+
+const lc=t=>t.charAt(0).toLowerCase()+t.slice(1);
+const CV={bg:'#0b1210',sf:'#141d1a',ln:'#26332e',tx:'#eaf1ee',mu:'#9bada6',ac:'#43c493',qu:'#ff8f6b',al:'#f2c14e'};
+let CP=null;
+const lastEd=p=>{const l=p.s.filter(s=>!isT(s[1])&&s[3]>=900);return l.length?l[l.length-1]:p.s[p.s.length-1]};
+const imgLoad=id=>new Promise(r=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=()=>r(null);i.src=FOTO(id)});
+const wrapT=(c,t,mw)=>{const L=[];let cur='';for(const x of t.split(' ')){const tt=cur?cur+' '+x:x;if(c.measureText(tt).width>mw&&cur){L.push(cur);cur=x}else cur=tt}if(cur)L.push(cur);return L};
+const txt=(c,t,x,y,font,color,al='left')=>{c.font=font;c.fillStyle=color;c.textAlign=al;c.textBaseline='alphabetic';c.fillText(t,x,y)};
+function circImg(c,img,cx,cy,r,nome){c.save();c.beginPath();c.arc(cx,cy,r,0,7);c.clip();c.fillStyle='#0f1815';c.fillRect(cx-r,cy-r,2*r,2*r);
+ if(img){const k=Math.max(2*r/img.width,2*r/img.height);c.drawImage(img,cx-img.width*k/2,cy-img.height*k/2,img.width*k,img.height*k)}else{c.font=`700 ${r*.7}px "Barlow Condensed"`;c.fillStyle=CV.mu;c.textAlign='center';c.textBaseline='middle';c.fillText(ini(nome),cx,cy)}
+ c.restore();c.beginPath();c.arc(cx,cy,r,0,7);c.lineWidth=5;c.strokeStyle=CV.ln;c.stroke()}
+function ringC(c,cx,cy,r,val,lbl){c.lineWidth=r*.2;c.lineCap='round';c.strokeStyle=CV.ln;c.beginPath();c.arc(cx,cy,r,0,7);c.stroke();c.strokeStyle=col(val);c.beginPath();c.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+2*Math.PI*val/100);c.stroke();
+ txt(c,String(val),cx,cy+r*.36,`700 ${Math.round(r*1.05)}px "Barlow Condensed"`,CV.tx,'center');if(lbl)txt(c,lbl,cx,cy+r+r*.5,`500 ${Math.round(r*.3)}px Inter`,CV.mu,'center')}
+function base(c,titulo){const g=c.createLinearGradient(0,0,0,1350);g.addColorStop(0,'#10231b');g.addColorStop(.35,CV.bg);c.fillStyle=g;c.fillRect(0,0,1080,1350);
+ txt(c,titulo,60,78,'700 30px "Barlow Condensed"',CV.ac);txt(c,'@1921riuler',1020,78,'600 28px Inter',CV.mu,'right');c.fillStyle=CV.ln;c.fillRect(60,100,960,2)}
+function foot(c,nota){c.fillStyle=CV.ln;c.fillRect(60,1250,960,2);txt(c,'1921riuler.github.io/perfil-de-jogador',60,1298,'600 26px Inter',CV.ac);txt(c,nota,1020,1298,'500 20px Inter',CV.mu,'right')}
+async function fontes(){try{await Promise.all([document.fonts.load('700 40px "Barlow Condensed"'),document.fonts.load('500 24px Inter'),document.fonts.load('600 24px Inter')])}catch(e){}}
+function mostra(cv,nome){const u=cv.toDataURL('image/png');$('shimg').src=u;$('shdl').href=u;$('shdl').download=nome+'.png';$('shm').classList.add('on')}
+$('shcl').onclick=()=>$('shm').classList.remove('on');$('shm').onclick=e=>{if(e.target.id==='shm')$('shm').classList.remove('on')};
+const slug=n=>norm(n).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function infoP(p,S){const fl=p.pos==='G'?GK:OUT;const v=unpack(S[5],fl.length);const arr=fl.map((f,i)=>[f,v[i]]).filter(x=>x[1]!=null);
+ const sc=p.c&&p.c.ix!=null?p.c.ix:Math.round(arr.reduce((a,x)=>a+x[1],0)/Math.max(1,arr.length));
+ const tops=p.c?[...p.c.mt].sort((a,b)=>b[1]-a[1]).slice(0,6):[...arr].sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>[AX[x[0]],x[1]]);
+ const rel=REL[p.pos];const fr=arr.filter(x=>rel.includes(x[0])).sort((a,b)=>a[1]-b[1]).filter(x=>x[1]<=40).slice(0,2).map(x=>[AX[x[0]],x[1]]);
+ return{fl,v,arr,sc,tops,fr,ar:p.c&&p.c.ar?p.c.ar:[]}}
+async function cardJogador(){const{id,p}=CUR;const S=p.s[SEL];const I=infoP(p,S);await fontes();const img=await imgLoad(id);
+ const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const c=cv.getContext('2d');base(c,'PERFIL DE JOGADOR');
+ circImg(c,img,180,265,110,p.n);
+ c.font='700 80px "Barlow Condensed"';let L=wrapT(c,p.n,500);let fs=80;if(L.length>2||(L.length===2&&false)){fs=64;c.font=`700 ${fs}px "Barlow Condensed"`;L=wrapT(c,p.n,500)}
+ if(L.length>2)L=[L[0],L.slice(1).join(' ')];
+ let y=L.length===1?262:228;L.forEach(t=>{txt(c,t,320,y,`700 ${fs}px "Barlow Condensed"`,CV.tx);y+=fs*.95});
+ const sub=[POSN[p.pos],S[2],p.id?Math.floor(p.id)+' anos':''].filter(Boolean).join(' · ');txt(c,sub,320,y+6,'500 26px Inter',CV.mu);
+ ringC(c,930,250,70,I.sc,p.c&&p.c.ix!=null?'nota geral':'nível');
+ let ty=y+48;let tx=320;(I.ar.length?I.ar:[]).forEach(a=>{c.font='600 22px Inter';const w=c.measureText(a).width+28;c.fillStyle='#12301f';c.beginPath();c.roundRect(tx,ty-26,w,38,19);c.fill();txt(c,a,tx+14,ty,'600 22px Inter',CV.ac);tx+=w+10});
+ // resumo
+ const t1=I.tops[0];const res=`${t1?`Faz ${lc(t1[0])} melhor que ${t1[1]}% dos ${POSN[p.pos].toLowerCase()}s.`:''}${I.fr[0]?` Ponto a melhorar: ${I.fr[0][0].toLowerCase()}.`:''}`;
+ c.font='500 30px Inter';wrapT(c,res,960).slice(0,2).forEach((t,i)=>txt(c,t,60,490+i*42,'500 30px Inter',CV.tx));
+ txt(c,'PONTOS FORTES',60,610,'700 30px "Barlow Condensed"',CV.ac);
+ I.tops.forEach((t,i)=>{const x=60+(i%3)*330,yy=632+Math.floor(i/3)*195;c.fillStyle=CV.sf;c.beginPath();c.roundRect(x,yy,300,178,18);c.fill();c.strokeStyle=CV.ln;c.lineWidth=2;c.stroke();
+  txt(c,String(t[1]),x+150,yy+82,'700 84px "Barlow Condensed"',col(t[1]),'center');c.font='600 23px Inter';wrapT(c,t[0],260).slice(0,2).forEach((l,k)=>txt(c,l,x+150,yy+120+k*27,'600 23px Inter',CV.tx,'center'))});
+ // melhorar
+ txt(c,'PONTOS A MELHORAR',60,1045,'700 30px "Barlow Condensed"',CV.qu);
+ if(I.fr.length)I.fr.forEach((t,i)=>{const x=60+i*490;c.fillStyle=CV.sf;c.beginPath();c.roundRect(x,1065,470,80,14);c.fill();txt(c,String(t[1]),x+24,1120,'700 52px "Barlow Condensed"',CV.qu);txt(c,t[0],x+100,1114,'600 24px Inter',CV.tx)});
+ else txt(c,'Nenhum ponto abaixo do percentil 40 nas medidas da posição.',60,1110,'500 24px Inter',CV.mu);
+ const h=p.h&&p.h[0],pa=p.pa&&p.pa[0];
+ if(h)txt(c,`Parecido hoje: ${h[1]} (${h[5]})`+(pa?`  ·  do passado: ${pa[1]} (${pa[5]})`:''),60,1205,'600 24px Inter',CV.mu);
+ foot(c,'Fonte: Sofascore');mostra(cv,'perfil-'+slug(p.n))}
+function cmpRender(){if(!CUR)return;const{p}=CUR;
+ const sug=[...(p.h||[]).slice(0,2),...(p.pa||[]).slice(0,1)].filter(x=>IDX.some(z=>z[0]===x[0])).map(x=>`<button data-cp="${x[0]}">${x[1]}</button>`).join('');
+ $('cmpsec').innerHTML=`<section><div class="w"><h2>Comparar lado a lado</h2><p class="lead">Escolha outro jogador e veja os dois na mesma tela, com a imagem do confronto pronta para post. Funciona melhor entre jogadores da mesma posição.</p><input id="q2" placeholder="Digite o nome do outro jogador…" autocomplete="off"><div class="res" id="res2"></div>${sug?`<div class="chips"><span class="mu" style="align-self:center">Sugestões (parecidos com ele):</span>${sug}</div>`:''}<div id="cmpout"></div></div></section>`;
+ $('q2').oninput=()=>{const t=norm($('q2').value.trim());if(t.length<2){$('res2').innerHTML='';return}const r=[];for(const x of IDX){if(norm(x[1]).includes(t)){r.push(x);if(r.length>=40)break}}r.sort((a,b)=>(norm(a[1]).startsWith(t)?0:1)-(norm(b[1]).startsWith(t)?0:1)||b[4]-a[4]);
+  $('res2').innerHTML=r.slice(0,8).map(x=>`<a data-cp="${x[0]}"><b>${x[1]}</b><small>${POSN[x[3]]} · ${x[2]} · ${cn(x[5])} ${x[4]}</small></a>`).join('')||'<small class="mu">Nenhum jogador com esse nome.</small>'};
+ $('cmpsec').onclick=async e=>{const a=e.target.closest('[data-cp]');if(a){await escolheB(+a.dataset.cp);return}if(e.target.closest('[data-cshare]'))cardConfronto()};
+ if(CP)cmpOut()}
+async function escolheB(id){const x=IDX.find(z=>z[0]===id);if(!x)return;if(!CACHE[x[6]])CACHE[x[6]]=await fetch(`p/${x[6]}.json`).then(r=>r.json());const q=CACHE[x[6]][String(id)];if(!q)return;$('res2').innerHTML='';CP={id,p:q};cmpOut();$('cmpout').scrollIntoView({behavior:'smooth',block:'start'})}
+function cmpData(){const A=CUR.p,B=CP.p;if((A.pos==='G')!==(B.pos==='G'))return null;const fl=A.pos==='G'?GK:OUT;const SA=lastEd(A),SB=lastEd(B);const va=unpack(SA[5],fl.length),vb=unpack(SB[5],fl.length);const a=infoP(A,SA),b=infoP(B,SB);
+ const rows=fl.map((f,i)=>[f,va[i],vb[i]]).filter(x=>x[1]!=null&&x[2]!=null);
+ const ma=rows.filter(x=>x[1]-x[2]>=10).sort((x,y)=>(y[1]-y[2])-(x[1]-x[2])).slice(0,3),mb=rows.filter(x=>x[2]-x[1]>=10).sort((x,y)=>(y[2]-y[1])-(x[2]-x[1])).slice(0,3);
+ return{A,B,fl,SA,SB,va,vb,a,b,rows,ma,mb}}
+function veredito(d){const n=t=>t.split(' ').slice(-1)[0];const L=(m,k)=>m.map(x=>AX[x[0]].toLowerCase()).join(', ');
+ return(d.ma.length?`${n(d.A.n)} leva em ${L(d.ma)}. `:'')+(d.mb.length?`${n(d.B.n)} leva em ${L(d.mb)}. `:'')+(!d.ma.length&&!d.mb.length?'Perfis muito próximos: nenhuma diferença passa de 10 pontos. ':'')}
+function cmpOut(){const d=cmpData();if(!d){$('cmpout').innerHTML='<p class="mu" style="margin-top:14px">Goleiro só pode ser comparado com goleiro (as medidas são diferentes).</p>';return}
+ const{A,B,fl,SA,SB,va,vb,a,b,rows}=d;
+ const head=(p,id,S,I)=>`<div>${fotoH(id,p.n,96)}<b>${p.n}</b><span class="mu" style="font-size:13px">${POSN[p.pos]} · ${S[2]} · ${S[0]}</span><span style="font:700 34px 'Barlow Condensed';color:${col(I.sc)}">${I.sc}</span></div>`;
+ const bars=rows.map(([f,x,y])=>`<div class="vr"><em style="color:${x>=y?'var(--ac)':'var(--mu)'}">${x}</em><i class="l"><s style="width:${x}%;background:${x>=y?col(x):'#3a4a44'}"></s></i><span>${AX[f]}</span><i class="r"><s style="width:${y}%;background:${y>=x?col(y):'#3a4a44'}"></s></i><em style="color:${y>=x?'var(--ac)':'var(--mu)'}">${y}</em></div>`).join('');
+ $('cmpout').innerHTML=`<div class="card" style="margin-top:18px"><div class="vh">${head(A,CUR.id,SA,a)}<div class="vs">VS</div>${head(B,CP.id,SB,b)}</div>
+<div class="two"><div>${radar(A,fl,va,vb,B.n)}<div class="leg"><span><s style="background:#43c493"></s>${A.n}</span><span><s style="background:#ff8f6b"></s>${B.n}</span></div></div><div>${bars}<div class="note">Percentil de cada um entre os pares da posição na última temporada de liga (${SA[0]} e ${SB[0]}). O número em verde é quem leva em cada quesito.</div></div></div>
+<p class="sum" style="font-size:16px">${veredito(d)}</p><p style="margin:10px 0 0"><button class="cta" data-cshare="1">Gerar imagem do confronto</button></p></div>`}
+async function cardConfronto(){const d=cmpData();if(!d)return;await fontes();const[ia,ib]=await Promise.all([imgLoad(CUR.id),imgLoad(CP.id)]);
+ const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const c=cv.getContext('2d');base(c,'CONFRONTO DE PERFIS');
+ const side=(p,img,S,I,cx)=>{circImg(c,img,cx,250,100,p.n);c.font='700 46px "Barlow Condensed"';const L=wrapT(c,p.n,380);L.slice(0,2).forEach((t,i)=>txt(c,t,cx,395+i*46,'700 46px "Barlow Condensed"',CV.tx,'center'));const yy=395+Math.min(L.length,2)*46;txt(c,`${POSN[p.pos]} · ${S[2]}`,cx,yy+6,'500 22px Inter',CV.mu,'center');ringC(c,cx,yy+78,44,I.sc,'')};
+ side(d.A,ia,d.SA,d.a,230);side(d.B,ib,d.SB,d.b,850);txt(c,'VS',540,270,'700 70px "Barlow Condensed"',CV.mu,'center');
+ const rows=d.rows.slice(0,11);const y0=620,h=Math.min(52,Math.floor(500/rows.length));
+ rows.forEach(([f,x,y],i)=>{const yy=y0+i*h;const bw=330;const wa=x>=y,wb=y>=x;
+  c.fillStyle=CV.sf;c.beginPath();c.roundRect(60,yy+6,bw,h-14,8);c.fill();c.beginPath();c.roundRect(690,yy+6,bw,h-14,8);c.fill();
+  c.fillStyle=wa?col(x):'#3a4a44';c.beginPath();c.roundRect(60+bw-bw*x/100,yy+6,Math.max(8,bw*x/100),h-14,8);c.fill();
+  c.fillStyle=wb?col(y):'#3a4a44';c.beginPath();c.roundRect(690,yy+6,Math.max(8,bw*y/100),h-14,8);c.fill();
+  txt(c,AX[f].replace('Desarmes e interceptações','Desarmes + intercept.'),540,yy+h/2+8,'600 20px Inter',CV.tx,'center');
+  txt(c,String(x),50,yy+h/2+10,'700 30px "Barlow Condensed"',wa?CV.ac:CV.mu,'right');txt(c,String(y),1030,yy+h/2+10,'700 30px "Barlow Condensed"',wb?CV.ac:CV.mu,'left')});
+ const ver=veredito(d);c.font='500 26px Inter';wrapT(c,ver,960).slice(0,2).forEach((t,i)=>txt(c,t,60,y0+rows.length*h+50+i*36,'500 26px Inter',CV.tx));
+ foot(c,'Fonte: Sofascore');mostra(cv,'confronto-'+slug(d.A.n)+'-x-'+slug(d.B.n))}
 </script>
 <script data-goatcounter="https://1921riuler.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
